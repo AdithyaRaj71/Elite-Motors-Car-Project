@@ -10880,6 +10880,25 @@ var Jn = o(e => {
     d: `m6 6 12 12`,
     key: `d8bk6v`
   }]]),
+  MrMenu = M(`menu`, [[`line`, {
+    x1: `4`,
+    x2: `20`,
+    y1: `12`,
+    y2: `12`,
+    key: `1e0a9i`
+  }], [`line`, {
+    x1: `4`,
+    x2: `20`,
+    y1: `6`,
+    y2: `6`,
+    key: `1owob3`
+  }], [`line`, {
+    x1: `4`,
+    x2: `20`,
+    y1: `18`,
+    y2: `18`,
+    key: `1k9k6f`
+  }]]),
   Or = M(`zap`, [[`path`, {
     d: `M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z`,
     key: `1xq2db`
@@ -10910,7 +10929,7 @@ function kr() {
       }, 1e3);
     };
   return (0, j.jsxs)(`div`, {
-    className: `relative min-h-screen w-full flex items-center justify-center overflow-hidden bg-black font-rubik`,
+    className: `relative min-h-screen w-full flex items-center justify-center overflow-x-hidden overflow-y-auto py-6 bg-black font-rubik`,
     children: [(0, j.jsx)(`video`, {
       autoPlay: !0,
       loop: !0,
@@ -10921,13 +10940,13 @@ function kr() {
     }), (0, j.jsx)(`div`, {
       className: `absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent`
     }), (0, j.jsx)(`div`, {
-      className: `relative z-10 w-full max-w-md p-8`,
+      className: `relative z-10 w-full max-w-md p-4 sm:p-8`,
       children: (0, j.jsxs)(`div`, {
-        className: `glass-card rounded-3xl p-10 backdrop-blur-xl bg-elite-black/60 border border-white/10 shadow-[0_0_50px_rgba(238,63,44,0.15)]`,
+        className: `glass-card rounded-2xl sm:rounded-3xl p-6 sm:p-10 backdrop-blur-xl bg-elite-black/60 border border-white/10 shadow-[0_0_50px_rgba(238,63,44,0.15)]`,
         children: [(0, j.jsxs)(`div`, {
-          className: `text-center mb-10`,
+          className: `text-center mb-8 sm:mb-10`,
           children: [(0, j.jsxs)(`h1`, {
-            className: `text-3xl font-bold uppercase tracking-[0.2em] text-white mb-2`,
+            className: `text-2xl sm:text-3xl font-bold uppercase tracking-[0.2em] text-white mb-2`,
             children: [`Elite `, (0, j.jsx)(`span`, {
               className: `text-elite-red`,
               children: `Motors`
@@ -11671,18 +11690,20 @@ var Ar = `/assets/revuelto-BgWKJGy2.png`,
   }];
 function Rr({
   car: e,
-  onClick: t
+  onClick: t,
+  onToggleCompare: n,
+  isCompared: r
 }) {
   return (0, j.jsxs)(`div`, {
     draggable: !0,
     onDragStart: t => {
       t.dataTransfer.setData(`carId`, e.id);
     },
-    className: `glass-card flex flex-col overflow-hidden rounded-2xl group transition-all duration-700 ease-out hover:-translate-y-3 hover:shadow-[0_20px_50px_rgba(238,63,44,0.3)] hover:border-elite-red/50 relative cursor-grab active:cursor-grabbing`,
+    className: `glass-card flex flex-col overflow-hidden rounded-2xl group transition-all duration-700 ease-out md:hover:-translate-y-3 hover:shadow-[0_20px_50px_rgba(238,63,44,0.3)] hover:border-elite-red/50 relative cursor-grab active:cursor-grabbing`,
     children: [(0, j.jsx)(`div`, {
       className: `absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-elite-red/20 via-transparent to-transparent z-10`
     }), (0, j.jsxs)(`div`, {
-      className: `relative h-64 overflow-hidden`,
+      className: `relative h-52 sm:h-64 overflow-hidden`,
       children: [(0, j.jsx)(`img`, {
         src: e.image,
         alt: e.name,
@@ -11692,76 +11713,83 @@ function Rr({
         }
       }), (0, j.jsx)(`div`, {
         className: `absolute inset-0 bg-gradient-to-t from-elite-black/80 to-transparent`
+      }), n && (0, j.jsx)(`button`, {
+        type: `button`,
+        onClick: t => {
+          t.stopPropagation(), n(e);
+        },
+        className: `absolute top-3 right-3 z-20 px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider backdrop-blur-md border transition-colors ${r ? `bg-elite-red border-elite-red text-white` : `bg-black/60 border-white/20 text-white/80 hover:bg-elite-red hover:border-elite-red hover:text-white`}`,
+        children: r ? `✓ Selected` : `+ Compare`
       }), (0, j.jsxs)(`div`, {
-        className: `absolute bottom-4 left-4`,
+        className: `absolute bottom-4 left-4 right-4`,
         children: [(0, j.jsx)(`p`, {
-          className: `text-sm font-semibold uppercase tracking-wider text-elite-silver`,
+          className: `text-xs sm:text-sm font-semibold uppercase tracking-wider text-elite-silver`,
           children: e.brand
         }), (0, j.jsx)(`h3`, {
-          className: `text-2xl font-bold uppercase tracking-tight text-white`,
+          className: `text-xl sm:text-2xl font-bold uppercase tracking-tight text-white`,
           children: e.name
         })]
       })]
     }), (0, j.jsxs)(`div`, {
-      className: `flex flex-1 flex-col p-6 relative`,
+      className: `flex flex-1 flex-col p-5 sm:p-6 relative`,
       children: [(0, j.jsx)(`div`, {
         className: `absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent pointer-events-none`
       }), (0, j.jsx)(`p`, {
-        className: `text-sm text-elite-silver/90 line-clamp-2 mb-6`,
+        className: `text-sm text-elite-silver/90 line-clamp-2 mb-5 sm:mb-6`,
         children: e.description
       }), (0, j.jsxs)(`div`, {
-        className: `grid grid-cols-2 gap-4 mb-8`,
+        className: `grid grid-cols-2 gap-3 sm:gap-4 mb-6 sm:mb-8`,
         children: [(0, j.jsxs)(`div`, {
-          className: `flex items-center gap-2`,
+          className: `flex items-center gap-2 min-w-0`,
           children: [(0, j.jsx)(pr, {
-            className: `h-4 w-4 text-elite-red`
+            className: `h-4 w-4 shrink-0 text-elite-red`
           }), (0, j.jsxs)(`div`, {
-            className: `flex flex-col`,
+            className: `flex flex-col min-w-0`,
             children: [(0, j.jsx)(`span`, {
-              className: `text-xs text-elite-silver uppercase`,
+              className: `text-[11px] sm:text-xs text-elite-silver uppercase`,
               children: `Starting`
             }), (0, j.jsx)(`span`, {
-              className: `text-sm font-bold`,
+              className: `text-sm font-bold truncate`,
               children: e.startingPrice
             })]
           })]
         }), (0, j.jsxs)(`div`, {
-          className: `flex items-center gap-2`,
+          className: `flex items-center gap-2 min-w-0`,
           children: [(0, j.jsx)(Or, {
-            className: `h-4 w-4 text-elite-red`
+            className: `h-4 w-4 shrink-0 text-elite-red`
           }), (0, j.jsxs)(`div`, {
-            className: `flex flex-col`,
+            className: `flex flex-col min-w-0`,
             children: [(0, j.jsx)(`span`, {
-              className: `text-xs text-elite-silver uppercase`,
+              className: `text-[11px] sm:text-xs text-elite-silver uppercase`,
               children: `Power`
             }), (0, j.jsx)(`span`, {
-              className: `text-sm font-bold`,
+              className: `text-sm font-bold truncate`,
               children: e.horsepower
             })]
           })]
         }), (0, j.jsxs)(`div`, {
-          className: `flex items-center gap-2`,
+          className: `flex items-center gap-2 min-w-0`,
           children: [(0, j.jsx)(gr, {
-            className: `h-4 w-4 text-elite-red`
+            className: `h-4 w-4 shrink-0 text-elite-red`
           }), (0, j.jsxs)(`div`, {
-            className: `flex flex-col`,
+            className: `flex flex-col min-w-0`,
             children: [(0, j.jsx)(`span`, {
-              className: `text-xs text-elite-silver uppercase`,
+              className: `text-[11px] sm:text-xs text-elite-silver uppercase`,
               children: `Top Speed`
             }), (0, j.jsx)(`span`, {
-              className: `text-sm font-bold`,
+              className: `text-sm font-bold truncate`,
               children: e.topSpeed
             })]
           })]
         }), (0, j.jsx)(`div`, {
-          className: `flex items-center gap-2`,
+          className: `flex items-center gap-2 min-w-0`,
           children: (0, j.jsxs)(`div`, {
-            className: `flex flex-col pl-6`,
+            className: `flex flex-col pl-6 min-w-0`,
             children: [(0, j.jsx)(`span`, {
-              className: `text-xs text-elite-silver uppercase`,
+              className: `text-[11px] sm:text-xs text-elite-silver uppercase`,
               children: `0-60`
             }), (0, j.jsx)(`span`, {
-              className: `text-sm font-bold`,
+              className: `text-sm font-bold truncate`,
               children: e.acceleration.split(` `)[0]
             })]
           })
@@ -11801,22 +11829,22 @@ function Br({
     [s, c] = (0, _.useState)(!1),
     [l, u] = (0, _.useState)(0);
   return (0, j.jsxs)(`div`, {
-    className: `fixed inset-0 z-50 flex items-center justify-center p-4 md:p-8`,
+    className: `fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 md:p-8`,
     children: [(0, j.jsx)(`div`, {
       className: `absolute inset-0 bg-elite-black/80 backdrop-blur-md`,
       onClick: t
     }), (0, j.jsxs)(`div`, {
-      className: `glass-card relative flex h-full max-h-[90vh] w-full max-w-6xl flex-col overflow-hidden rounded-3xl bg-elite-black/40`,
+      className: `glass-card relative flex h-full max-h-[92vh] sm:max-h-[90vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl sm:rounded-3xl bg-elite-black/40`,
       children: [(0, j.jsx)(`button`, {
         onClick: t,
-        className: `absolute right-6 top-6 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-md transition-colors hover:bg-elite-red`,
+        className: `absolute right-3 top-3 sm:right-6 sm:top-6 z-20 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-md transition-colors hover:bg-elite-red`,
         children: (0, j.jsx)(Dr, {
-          className: `h-6 w-6`
+          className: `h-5 w-5 sm:h-6 sm:w-6`
         })
       }), (0, j.jsxs)(`div`, {
         className: `flex-1 overflow-y-auto overflow-x-hidden`,
         children: [(0, j.jsxs)(`div`, {
-          className: `relative h-[50vh] w-full shrink-0 md:h-[60vh] bg-black`,
+          className: `relative h-[38vh] min-h-[240px] sm:h-[50vh] w-full shrink-0 md:h-[60vh] bg-black`,
           children: [r === `3d` ? (0, j.jsx)(`div`, {
             className: `relative h-full w-full flex items-center justify-center overflow-hidden`,
             children: e.model3dUrl ? (0, j.jsxs)(j.Fragment, {
@@ -11874,46 +11902,46 @@ function Br({
           }), (0, j.jsx)(`div`, {
             className: `absolute inset-0 bg-gradient-to-t from-elite-black via-transparent to-transparent pointer-events-none`
           }), (0, j.jsxs)(`div`, {
-            className: `absolute top-6 left-6 z-20 flex bg-black/40 backdrop-blur-md rounded-full p-1 border border-white/10`,
+            className: `absolute top-3 left-3 sm:top-6 sm:left-6 z-20 flex bg-black/40 backdrop-blur-md rounded-full p-1 border border-white/10`,
             children: [(0, j.jsxs)(`button`, {
               onClick: () => i(`3d`),
-              className: `flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${r === `3d` ? `bg-elite-red text-white` : `text-white/60 hover:text-white`}`,
+              className: `flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all ${r === `3d` ? `bg-elite-red text-white` : `text-white/60 hover:text-white`}`,
               children: [(0, j.jsx)(Sr, {
-                className: `w-4 h-4`
+                className: `w-3.5 h-3.5 sm:w-4 sm:h-4`
               }), ` 3D View`]
             }), (0, j.jsxs)(`button`, {
               onClick: () => i(`image`),
-              className: `flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${r === `image` ? `bg-elite-red text-white` : `text-white/60 hover:text-white`}`,
+              className: `flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all ${r === `image` ? `bg-elite-red text-white` : `text-white/60 hover:text-white`}`,
               children: [(0, j.jsx)(vr, {
-                className: `w-4 h-4`
+                className: `w-3.5 h-3.5 sm:w-4 sm:h-4`
               }), ` Photos`]
             })]
           }), (0, j.jsxs)(`div`, {
-            className: `absolute bottom-0 left-0 p-8 md:p-12 pointer-events-none w-full`,
+            className: `absolute bottom-0 left-0 p-5 sm:p-8 md:p-12 pointer-events-none w-full`,
             children: [(0, j.jsx)(`span`, {
-              className: `text-lg font-bold tracking-widest text-elite-red uppercase drop-shadow-md`,
+              className: `text-sm sm:text-lg font-bold tracking-widest text-elite-red uppercase drop-shadow-md`,
               children: e.brand
             }), (0, j.jsx)(`h2`, {
-              className: `text-4xl md:text-6xl font-bold text-white uppercase text-tight mt-2 drop-shadow-lg`,
+              className: `text-2xl sm:text-4xl md:text-6xl font-bold text-white uppercase text-tight mt-1 sm:mt-2 drop-shadow-lg`,
               children: e.name
             })]
           })]
         }), (0, j.jsx)(`div`, {
-          className: `p-8 md:p-12`,
+          className: `p-5 sm:p-8 md:p-12`,
           children: (0, j.jsxs)(`div`, {
-            className: `grid grid-cols-1 gap-12 lg:grid-cols-3`,
+            className: `grid grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-3`,
             children: [(0, j.jsxs)(`div`, {
-              className: `lg:col-span-2 space-y-12`,
+              className: `lg:col-span-2 space-y-8 sm:space-y-12`,
               children: [(0, j.jsxs)(`section`, {
                 children: [(0, j.jsxs)(`h3`, {
-                  className: `text-2xl font-bold uppercase text-elite-silver mb-4 flex items-center gap-3`,
+                  className: `text-xl sm:text-2xl font-bold uppercase text-elite-silver mb-4 flex items-center gap-3`,
                   children: [(0, j.jsx)(fr, {
-                    className: `text-elite-red h-6 w-6`
+                    className: `text-elite-red h-5 w-5 sm:h-6 sm:w-6`
                   }), ` Ownership Experience`]
                 }), (0, j.jsxs)(`div`, {
-                  className: `space-y-6 border-l-2 border-elite-red pl-6 py-2`,
+                  className: `space-y-5 sm:space-y-6 border-l-2 border-elite-red pl-4 sm:pl-6 py-2`,
                   children: [(0, j.jsx)(`p`, {
-                    className: `text-lg text-white/80 leading-relaxed`,
+                    className: `text-base sm:text-lg text-white/80 leading-relaxed`,
                     children: e.ownershipPrestige
                   }), e.serviceExperience && (0, j.jsxs)(`div`, {
                     children: [(0, j.jsx)(`h4`, {
@@ -11946,12 +11974,12 @@ function Br({
                 })]
               }), (0, j.jsxs)(`section`, {
                 children: [(0, j.jsxs)(`h3`, {
-                  className: `text-2xl font-bold uppercase text-elite-silver mb-6 flex items-center gap-3`,
+                  className: `text-xl sm:text-2xl font-bold uppercase text-elite-silver mb-4 sm:mb-6 flex items-center gap-3`,
                   children: [(0, j.jsx)(sr, {
-                    className: `text-elite-red h-6 w-6`
+                    className: `text-elite-red h-5 w-5 sm:h-6 sm:w-6`
                   }), ` Performance & Specs`]
                 }), (0, j.jsxs)(`div`, {
-                  className: `grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-6 mt-8`,
+                  className: `grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-6 sm:mt-8`,
                   children: [(0, j.jsx)(Vr, {
                     label: `Engine`,
                     value: e.engineType
@@ -12020,9 +12048,9 @@ function Br({
                 })]
               })]
             }), (0, j.jsxs)(`div`, {
-              className: `space-y-8`,
+              className: `space-y-6 sm:space-y-8`,
               children: [(0, j.jsxs)(`div`, {
-                className: `glass-card p-6 rounded-2xl border border-elite-red/30 shadow-[0_0_20px_rgba(238,63,44,0.1)] relative overflow-hidden group`,
+                className: `glass-card p-5 sm:p-6 rounded-2xl border border-elite-red/30 shadow-[0_0_20px_rgba(238,63,44,0.1)] relative overflow-hidden group`,
                 children: [(0, j.jsx)(`div`, {
                   className: `absolute inset-0 bg-gradient-to-br from-elite-red/10 to-transparent pointer-events-none`
                 }), (0, j.jsxs)(`h4`, {
@@ -12071,14 +12099,14 @@ function Br({
                   children: s ? `Simulating...` : `Launch Control`
                 })]
               }), (0, j.jsxs)(`div`, {
-                className: `glass-card p-8 rounded-2xl relative overflow-hidden`,
+                className: `glass-card p-6 sm:p-8 rounded-2xl relative overflow-hidden`,
                 children: [(0, j.jsx)(`div`, {
                   className: `absolute inset-0 bg-gradient-to-br from-white/5 to-transparent pointer-events-none`
                 }), (0, j.jsx)(`p`, {
                   className: `text-sm uppercase text-elite-silver tracking-widest mb-2`,
                   children: `Starting at`
                 }), (0, j.jsx)(`p`, {
-                  className: `text-4xl font-bold text-white mb-6`,
+                  className: `text-3xl sm:text-4xl font-bold text-white mb-6`,
                   children: e.startingPrice
                 }), (0, j.jsx)(`button`, {
                   onClick: () => n(`Thank you for your interest in the ${e.brand} ${e.name}. Our concierge team will contact you shortly.`),
@@ -12239,32 +12267,32 @@ function Kr({
     a = Math.max(...e.map(e => r(e.topSpeed))),
     o = Math.min(...e.map(e => r(e.acceleration)));
   return (0, j.jsxs)(`div`, {
-    className: `fixed inset-0 z-[60] flex items-center justify-center p-4 md:p-8`,
+    className: `fixed inset-0 z-[60] flex items-center justify-center p-2 sm:p-4 md:p-8`,
     children: [(0, j.jsx)(`div`, {
       className: `absolute inset-0 bg-elite-black/90 backdrop-blur-xl`,
       onClick: t
     }), (0, j.jsxs)(`div`, {
-      className: `glass-card relative flex h-full max-h-[90vh] w-full max-w-6xl flex-col overflow-hidden rounded-3xl bg-elite-black/60 border border-elite-red/30 shadow-[0_0_50px_rgba(238,63,44,0.15)]`,
+      className: `glass-card relative flex h-full max-h-[92vh] sm:max-h-[90vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl sm:rounded-3xl bg-elite-black/60 border border-elite-red/30 shadow-[0_0_50px_rgba(238,63,44,0.15)]`,
       children: [(0, j.jsx)(`button`, {
         onClick: t,
-        className: `absolute right-6 top-6 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-md transition-colors hover:bg-elite-red hover:text-white`,
+        className: `absolute right-4 top-4 sm:right-6 sm:top-6 z-20 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-md transition-colors hover:bg-elite-red hover:text-white`,
         children: (0, j.jsx)(Dr, {
-          className: `h-6 w-6`
+          className: `h-5 w-5 sm:h-6 sm:w-6`
         })
       }), (0, j.jsxs)(`div`, {
-        className: `p-8 border-b border-white/10 flex items-center gap-4`,
+        className: `p-5 pr-16 sm:p-8 border-b border-white/10 flex items-center gap-3 sm:gap-4`,
         children: [(0, j.jsx)(Tr, {
-          className: `text-elite-red w-8 h-8`
+          className: `text-elite-red w-6 h-6 sm:w-8 sm:h-8 shrink-0`
         }), (0, j.jsx)(`h2`, {
-          className: `text-3xl font-bold uppercase tracking-widest text-white`,
+          className: `text-lg sm:text-3xl font-bold uppercase tracking-wider sm:tracking-widest text-white`,
           children: `Head-to-Head Comparison`
         })]
       }), (0, j.jsx)(`div`, {
-        className: `flex-1 overflow-y-auto p-8`,
+        className: `flex-1 overflow-y-auto p-4 sm:p-8`,
         children: (0, j.jsxs)(`div`, {
-          className: `flex gap-8 overflow-x-auto pb-4 snap-x`,
+          className: `flex gap-5 sm:gap-8 overflow-x-auto pb-4 snap-x`,
           children: [e.map(t => (0, j.jsxs)(`div`, {
-            className: `min-w-[300px] flex-1 shrink-0 snap-center`,
+            className: `min-w-[260px] sm:min-w-[300px] flex-1 shrink-0 snap-center`,
             children: [(0, j.jsxs)(`div`, {
               className: `relative mb-6 group`,
               children: [(0, j.jsxs)(`div`, {
@@ -12344,7 +12372,7 @@ function Kr({
               })]
             })]
           }, t.id)), e.length < 3 && (0, j.jsxs)(`div`, {
-            className: `min-w-[300px] flex-1 shrink-0 rounded-3xl border-2 border-dashed border-white/10 flex flex-col items-center justify-center p-8 text-center text-elite-silver/50 min-h-[500px]`,
+            className: `min-w-[260px] sm:min-w-[300px] flex-1 shrink-0 rounded-3xl border-2 border-dashed border-white/10 flex flex-col items-center justify-center p-6 sm:p-8 text-center text-elite-silver/50 min-h-[360px] sm:min-h-[500px]`,
             children: [(0, j.jsx)(`div`, {
               className: `w-16 h-16 rounded-full bg-white/5 flex items-center justify-center mb-4`,
               children: (0, j.jsx)(`span`, {
@@ -12407,19 +12435,19 @@ function Yr({
   onBrandSelect: t
 }) {
   return (0, j.jsxs)(`section`, {
-    className: `py-16 md:py-24 bg-black border-y border-white/5 relative overflow-hidden`,
+    className: `py-10 sm:py-16 md:py-24 bg-black border-y border-white/5 relative overflow-hidden`,
     children: [(0, j.jsx)(`div`, {
       className: `absolute inset-0 bg-gradient-to-r from-black via-transparent to-black z-10 pointer-events-none`
     }), (0, j.jsxs)(`div`, {
-      className: `max-w-7xl mx-auto px-8 relative z-20`,
+      className: `max-w-7xl mx-auto px-4 sm:px-8 relative z-20`,
       children: [(0, j.jsx)(`h3`, {
-        className: `text-center text-sm font-bold uppercase tracking-[0.2em] text-elite-silver mb-12`,
+        className: `text-center text-xs sm:text-sm font-bold uppercase tracking-[0.18em] sm:tracking-[0.2em] text-elite-silver mb-6 sm:mb-12`,
         children: `Curating the World's Most Prestigious Marques`
       }), (0, j.jsx)(`div`, {
-        className: `flex flex-wrap justify-center items-center gap-x-12 gap-y-12 md:gap-x-20`,
+        className: `flex flex-wrap justify-center items-center gap-x-5 gap-y-4 sm:gap-x-12 sm:gap-y-8 md:gap-x-20`,
         children: [`Rolls-Royce`, `Ferrari`, `Lamborghini`, `Bentley`, `Porsche`, `Bugatti`, `Mercedes-Maybach`, `Aston Martin`].map((n, r) => (0, j.jsx)(`button`, {
           onClick: () => t(n),
-          className: `text-xl md:text-2xl font-bold uppercase tracking-widest transition-all duration-500 hover:scale-105 ${e === n ? `text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.5)]` : `text-white/40 hover:text-white`}`,
+          className: `text-sm sm:text-xl md:text-2xl font-bold uppercase tracking-wider sm:tracking-widest transition-all duration-300 hover:scale-105 px-2 py-1 ${e === n ? `text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.5)]` : `text-white/40 hover:text-white`}`,
           children: n
         }, r))
       })]
@@ -12439,20 +12467,20 @@ function Xr({
       return () => clearTimeout(e);
     }
   }, [t, n]), t ? (0, j.jsx)(`div`, {
-    className: `fixed bottom-6 right-6 z-[100] animate-slide-up`,
+    className: `fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-6 sm:right-6 sm:max-w-md z-[100] animate-slide-up`,
     children: (0, j.jsxs)(`div`, {
-      className: `flex items-center gap-4 rounded-xl bg-elite-black/90 px-6 py-4 border border-elite-red/30 shadow-[0_8px_30px_rgba(238,63,44,0.15)] backdrop-blur-md`,
+      className: `flex items-center gap-3 sm:gap-4 rounded-xl bg-elite-black/90 px-4 py-3 sm:px-6 sm:py-4 border border-elite-red/30 shadow-[0_8px_30px_rgba(238,63,44,0.15)] backdrop-blur-md`,
       children: [(0, j.jsx)(`div`, {
-        className: `flex h-8 w-8 items-center justify-center rounded-full bg-elite-red/20 text-elite-red`,
+        className: `flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-elite-red/20 text-elite-red`,
         children: (0, j.jsx)(ur, {
           className: `h-5 w-5`
         })
       }), (0, j.jsx)(`p`, {
-        className: `text-sm font-medium text-white`,
+        className: `text-xs sm:text-sm font-medium text-white flex-1`,
         children: e
       }), (0, j.jsx)(`button`, {
         onClick: n,
-        className: `ml-2 text-elite-silver hover:text-white transition-colors`,
+        className: `ml-2 text-elite-silver hover:text-white transition-colors shrink-0`,
         children: (0, j.jsx)(Dr, {
           className: `h-5 w-5`
         })
@@ -12475,21 +12503,46 @@ function Zr(e = .5) {
   }, [e]), t;
 }
 function Qr(e = {
-  threshold: .1,
+  threshold: 0,
+  rootMargin: `120px 0px`,
   triggerOnce: !0
 }) {
   let t = (0, _.useRef)(null),
-    [n, r] = (0, _.useState)(!1);
+    [n, r] = (0, _.useState)(!1),
+    i = e.threshold ?? 0,
+    a = e.rootMargin ?? `120px 0px`,
+    o = e.triggerOnce ?? !0;
   return (0, _.useEffect)(() => {
-    let n = new IntersectionObserver(([i]) => {
-      i.isIntersecting ? (r(!0), e.triggerOnce && t.current && n.unobserve(t.current)) : e.triggerOnce || r(!1);
-    }, e);
-    t.current && n.observe(t.current);
-    let i = t.current;
-    return () => {
-      i && n.unobserve(i);
+    let e = t.current;
+    if (!e) return;
+    let s = () => {
+      let t = e.getBoundingClientRect();
+      return t.top <= (window.innerHeight || document.documentElement.clientHeight) + 120 && t.bottom >= -120;
     };
-  }, [e.threshold, e.triggerOnce]), {
+    if (s()) {
+      r(!0);
+      return;
+    }
+    if (typeof IntersectionObserver == `undefined`) {
+      r(!0);
+      return;
+    }
+    let c = new IntersectionObserver(([e]) => {
+      e.isIntersecting || s() ? (r(!0), o && c.disconnect()) : o || r(!1);
+    }, {
+      threshold: i,
+      rootMargin: a
+    });
+    c.observe(e);
+    let l = () => {
+      s() && (r(!0), o && (c.disconnect(), window.removeEventListener(`scroll`, l)));
+    };
+    return window.addEventListener(`scroll`, l, {
+      passive: !0
+    }), () => {
+      c.disconnect(), window.removeEventListener(`scroll`, l);
+    };
+  }, [i, a, o]), {
     ref: t,
     isInView: n
   };
@@ -12502,6 +12555,7 @@ function $r() {
     [c, l] = (0, _.useState)([]),
     [u, d] = (0, _.useState)(!1),
     [f, p] = (0, _.useState)(!1),
+    [k, B] = (0, _.useState)(!1),
     {
       username: m
     } = Zn(),
@@ -12511,21 +12565,21 @@ function $r() {
       ref: v,
       isInView: y
     } = Qr({
-      threshold: .1,
+      threshold: 0,
       triggerOnce: !0
     }),
     {
       ref: b,
       isInView: x
     } = Qr({
-      threshold: .2,
+      threshold: 0,
       triggerOnce: !0
     }),
     {
       ref: ee,
       isInView: S
     } = Qr({
-      threshold: .1,
+      threshold: 0,
       triggerOnce: !0
     }),
     C = (0, _.useRef)(null),
@@ -12539,7 +12593,19 @@ function $r() {
       });
     },
     E = (e, t) => {
-      e.preventDefault(), t === `home` && T(te), t === `collection` && T(C);
+      e.preventDefault(), B(!1), t === `home` && T(te), t === `collection` && T(C);
+    },
+    H = e => {
+      let t = c.some(t => t.id === e.id);
+      if (t) {
+        l(t => t.filter(t => t.id !== e.id));
+        return;
+      }
+      if (c.length >= 3) {
+        w(`You can only compare up to 3 cars at a time.`);
+        return;
+      }
+      l(t => [...t, e]);
     },
     ne = `https://images.unsplash.com/photo-1608693895995-75e11fdbcc9d?auto=format&fit=crop&q=80&w=2000`,
     re = n ? Lr.filter(e => e.brand.toLowerCase() === n.toLowerCase()) : Lr;
@@ -12548,7 +12614,7 @@ function $r() {
     children: [(0, j.jsxs)(`section`, {
       ref: te,
       id: `home`,
-      className: `relative min-h-screen w-full flex flex-col overflow-hidden bg-cover bg-center`,
+      className: `relative min-h-[90vh] sm:min-h-screen w-full flex flex-col overflow-hidden bg-cover bg-center`,
       style: {
         backgroundImage: `url(${ne})`
       },
@@ -12572,16 +12638,16 @@ function $r() {
           }
         })
       }), (0, j.jsxs)(`header`, {
-        className: `relative z-20 flex w-full items-center justify-between px-8 py-8 md:px-16 lg:px-24`,
+        className: `relative z-30 flex w-full items-center justify-between px-5 py-5 sm:px-8 sm:py-6 md:px-16 md:py-8 lg:px-24`,
         children: [(0, j.jsxs)(`div`, {
-          className: `flex items-center gap-3`,
+          className: `flex items-center gap-2.5 sm:gap-3`,
           children: [(0, j.jsxs)(`svg`, {
             width: `36`,
             height: `36`,
             viewBox: `0 0 36 36`,
             fill: `none`,
             xmlns: `http://www.w3.org/2000/svg`,
-            className: `text-white`,
+            className: `text-white h-7 w-7 sm:h-9 sm:w-9 shrink-0`,
             children: [(0, j.jsx)(`path`, {
               d: `M18 2L4 10V26L18 34L32 26V10L18 2Z`,
               stroke: `currentColor`,
@@ -12600,7 +12666,7 @@ function $r() {
               fill: `currentColor`
             })]
           }), (0, j.jsx)(`span`, {
-            className: `text-2xl font-bold tracking-[0.2em] uppercase`,
+            className: `text-lg sm:text-2xl font-bold tracking-[0.15em] sm:tracking-[0.2em] uppercase whitespace-nowrap`,
             children: `Elite Motors`
           })]
         }), (0, j.jsxs)(`nav`, {
@@ -12621,35 +12687,65 @@ function $r() {
               className: `h-2 w-2 rounded-full bg-elite-red animate-pulse`
             }), m || `Profile`]
           })]
+        }), (0, j.jsx)(`button`, {
+          type: `button`,
+          onClick: () => B(e => !e),
+          "aria-label": k ? `Close navigation menu` : `Open navigation menu`,
+          className: `lg:hidden flex h-10 w-10 items-center justify-center rounded-xl bg-black/50 backdrop-blur-md border border-white/15 text-white hover:bg-elite-red transition-colors`,
+          children: k ? (0, j.jsx)(Dr, {
+            className: `h-5 w-5`
+          }) : (0, j.jsx)(MrMenu, {
+            className: `h-5 w-5`
+          })
+        }), k && (0, j.jsxs)(`div`, {
+          className: `lg:hidden absolute top-full left-0 right-0 z-40 mx-4 mt-1 rounded-2xl bg-black/95 backdrop-blur-xl border border-white/15 p-5 flex flex-col gap-4 text-xs font-bold uppercase tracking-widest text-elite-silver shadow-2xl`,
+          children: [(0, j.jsx)(`a`, {
+            href: `#collection`,
+            onClick: e => E(e, `collection`),
+            className: `py-2 border-b border-white/10 hover:text-white transition-colors`,
+            children: `Featured Cars`
+          }), (0, j.jsx)(An, {
+            to: `/about`,
+            onClick: () => B(!1),
+            className: `py-2 border-b border-white/10 hover:text-white transition-colors`,
+            children: `About`
+          }), (0, j.jsxs)(An, {
+            to: `/profile`,
+            onClick: () => B(!1),
+            className: `py-2 text-elite-red hover:text-white transition-colors flex items-center gap-2`,
+            children: [(0, j.jsx)(`div`, {
+              className: `h-2 w-2 rounded-full bg-elite-red animate-pulse`
+            }), m || `Profile`]
+          })]
         })]
       }), (0, j.jsx)(`main`, {
         ref: v,
-        className: `relative z-10 flex-1 flex flex-col justify-start px-8 md:px-16 lg:px-24 mt-16 md:mt-24 transition-all duration-1000 transform ${y ? `opacity-100 translate-y-0` : `opacity-0 translate-y-10`}`,
+        className: `relative z-10 flex-1 flex flex-col justify-center sm:justify-start px-5 sm:px-8 md:px-16 lg:px-24 pt-6 pb-20 sm:mt-16 md:mt-24 sm:pb-24 transition-all duration-1000 transform ${y ? `opacity-100 translate-y-0` : `opacity-0 translate-y-10`}`,
         children: (0, j.jsxs)(`div`, {
-          className: `max-w-4xl space-y-8`,
+          className: `max-w-4xl space-y-6 sm:space-y-8`,
           children: [(0, j.jsx)(`h1`, {
-            className: `text-[42px] leading-[1.05] font-bold uppercase text-tight md:text-[64px] text-white drop-shadow-2xl`,
+            className: `text-[32px] sm:text-[42px] leading-[1.08] font-bold uppercase text-tight md:text-[64px] text-white drop-shadow-2xl break-words`,
             children: `Experience Automotive Excellence`
           }), (0, j.jsx)(`p`, {
-            className: `text-lg md:text-xl text-white max-w-2xl font-light leading-relaxed drop-shadow-md`,
+            className: `text-base sm:text-lg md:text-xl text-white max-w-2xl font-light leading-relaxed drop-shadow-md`,
             children: `Discover the world’s most luxurious, powerful, and iconic cars crafted for those who demand perfection.`
           }), (0, j.jsxs)(`div`, {
-            className: `border-l-4 border-elite-red pl-6 py-2 mt-8 animate-slide-up`,
+            className: `border-l-4 border-elite-red pl-4 sm:pl-6 py-2 mt-4 sm:mt-8 animate-slide-up`,
             style: {
               animationDelay: `0.2s`
             },
             children: [(0, j.jsx)(`p`, {
-              className: `text-2xl md:text-3xl font-bold italic text-white drop-shadow-[0_0_15px_rgba(238,63,44,0.5)]`,
+              className: `text-lg sm:text-2xl md:text-3xl font-bold italic text-white drop-shadow-[0_0_15px_rgba(238,63,44,0.5)]`,
               children: `"Racing is life. Anything before or after is just waiting."`
             }), (0, j.jsx)(`p`, {
-              className: `text-elite-silver mt-2 tracking-widest uppercase text-sm font-bold`,
+              className: `text-elite-silver mt-2 tracking-widest uppercase text-xs sm:text-sm font-bold`,
               children: `— Steve McQueen`
             })]
           }), (0, j.jsx)(`div`, {
-            className: `pt-4`,
+            className: `pt-2 sm:pt-4`,
             children: (0, j.jsx)(`button`, {
               onClick: () => T(C),
-              className: `clip-button bg-elite-red px-10 py-5 text-base font-bold uppercase tracking-widest text-white transition-transform hover:scale-105 active:scale-95 shadow-[0_0_40px_rgba(238,63,44,0.3)]`,
+              className: `clip-button bg-elite-red px-7 py-4 sm:px-10 sm:py-5 text-sm sm:text-base font-bold uppercase tracking-widest text-white transition-transform hover:scale-105 active:scale-95 shadow-[0_0_40px_rgba(238,63,44,0.3)]`,
               children: `View Collection`
             })
           })]
@@ -12665,30 +12761,37 @@ function $r() {
     }), (0, j.jsx)(`section`, {
       ref: C,
       id: `collection`,
-      className: `py-24 px-8 md:px-16 lg:px-24 bg-elite-black scroll-mt-10 overflow-hidden`,
+      className: `py-14 sm:py-20 md:py-24 px-5 sm:px-8 md:px-16 lg:px-24 bg-elite-black scroll-mt-10 overflow-hidden`,
       children: (0, j.jsxs)(`div`, {
         className: `max-w-[1400px] mx-auto`,
         children: [(0, j.jsxs)(`div`, {
           ref: b,
-          className: `mb-16 md:mb-24 flex flex-col md:flex-row md:items-end justify-between gap-8 transition-all duration-1000 transform ${x ? `opacity-100 translate-x-0` : `opacity-0 -translate-x-10`}`,
+          className: `mb-10 sm:mb-16 md:mb-24 flex flex-col md:flex-row md:items-end justify-between gap-6 sm:gap-8 transition-all duration-700 transform ${x ? `opacity-100 translate-x-0` : `opacity-0 -translate-x-10`}`,
           children: [(0, j.jsxs)(`div`, {
             children: [(0, j.jsx)(`h2`, {
-              className: `text-sm font-bold uppercase tracking-[0.2em] text-elite-red mb-4`,
+              className: `text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-elite-red mb-3 sm:mb-4`,
               children: n || `The Collection`
             }), (0, j.jsx)(`h3`, {
-              className: `text-4xl md:text-5xl font-bold uppercase text-tight text-white`,
+              className: `text-3xl sm:text-4xl md:text-5xl font-bold uppercase text-tight text-white`,
               children: n ? `${n} Models` : `Featured Masterpieces`
+            }), n && (0, j.jsx)(`button`, {
+              type: `button`,
+              onClick: () => r(null),
+              className: `mt-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-elite-silver hover:border-elite-red hover:text-white transition-colors`,
+              children: `Show All Models ×`
             })]
           }), (0, j.jsx)(`p`, {
-            className: `text-elite-silver max-w-md text-sm leading-relaxed border-l border-white/20 pl-6`,
+            className: `text-elite-silver max-w-md text-sm leading-relaxed border-l border-white/20 pl-4 sm:pl-6`,
             children: `A curated selection of the most extraordinary vehicles currently available in our global inventory.`
           })]
         }), (0, j.jsxs)(`div`, {
           ref: ee,
-          className: `grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 md:gap-10 transition-all duration-1000 delay-200 transform ${S ? `opacity-100 translate-y-0` : `opacity-0 translate-y-20`}`,
+          className: `grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8 md:gap-10 transition-all duration-700 transform ${S ? `opacity-100 translate-y-0` : `opacity-0 translate-y-10`}`,
           children: [re.map(e => (0, j.jsx)(Rr, {
             car: e,
-            onClick: e => t(e)
+            onClick: e => t(e),
+            onToggleCompare: H,
+            isCompared: c.some(t => t.id === e.id)
           }, e.id)), re.length === 0 && (0, j.jsx)(`div`, {
             className: `col-span-full py-20 text-center text-elite-silver`,
             children: `No vehicles currently available for this selection.`
@@ -12696,7 +12799,7 @@ function $r() {
         })]
       })
     }), (0, j.jsx)(`footer`, {
-      className: `py-12 border-t border-white/5 bg-black text-center`,
+      className: `py-10 sm:py-12 px-4 border-t border-white/5 bg-black text-center ${c.length > 0 ? `pb-28 sm:pb-28` : ``}`,
       children: (0, j.jsxs)(`p`, {
         className: `text-xs uppercase tracking-widest text-elite-silver`,
         children: [`© `, new Date().getFullYear(), ` Elite Motors. For those who demand perfection.`]
@@ -12722,28 +12825,35 @@ function $r() {
       onDragLeave: e => {
         e.preventDefault(), p(!1);
       },
-      className: `fixed bottom-0 left-0 w-full z-40 transition-all duration-300 p-6 flex justify-center ${c.length > 0 || f ? `translate-y-0` : `translate-y-[120%]`}`,
+      className: `fixed bottom-0 left-0 w-full z-40 transition-all duration-300 p-3 sm:p-6 flex justify-center ${c.length > 0 || f ? `translate-y-0` : `translate-y-[120%]`}`,
       children: (0, j.jsxs)(`div`, {
-        className: `glass-card max-w-4xl w-full rounded-2xl flex items-center justify-between p-4 transition-all duration-300 ${f ? `bg-elite-red/20 border-elite-red scale-105 shadow-[0_0_50px_rgba(238,63,44,0.3)]` : `bg-black/80 border-white/20`}`,
+        className: `glass-card max-w-4xl w-full rounded-2xl flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 p-3 sm:p-4 transition-all duration-300 ${f ? `bg-elite-red/20 border-elite-red scale-105 shadow-[0_0_50px_rgba(238,63,44,0.3)]` : `bg-black/90 border-white/20`}`,
         children: [(0, j.jsxs)(`div`, {
-          className: `flex items-center gap-4`,
+          className: `flex items-center gap-3 sm:gap-4`,
           children: [(0, j.jsxs)(`div`, {
-            className: `text-white font-bold uppercase tracking-widest text-sm flex items-center gap-2`,
+            className: `text-white font-bold uppercase tracking-wider sm:tracking-widest text-xs sm:text-sm flex items-center gap-2`,
             children: [(0, j.jsx)(`span`, {
-              className: `w-8 h-8 rounded-full bg-elite-red flex items-center justify-center`,
+              className: `w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-elite-red flex items-center justify-center text-xs sm:text-sm`,
               children: c.length
-            }), `Cars Selected`]
+            }), (0, j.jsx)(`span`, {
+              className: `hidden sm:inline`,
+              children: `Cars Selected`
+            }), (0, j.jsx)(`span`, {
+              className: `sm:hidden`,
+              children: `Selected`
+            })]
           }), (0, j.jsx)(`div`, {
             className: `flex gap-2`,
             children: c.map(e => (0, j.jsxs)(`div`, {
-              className: `w-12 h-12 rounded-full overflow-hidden border border-white/20 relative group`,
+              className: `w-10 h-10 sm:w-12 sm:h-12 rounded-full overflow-hidden border border-white/20 relative group`,
               children: [(0, j.jsx)(`img`, {
                 src: e.image,
                 alt: e.name,
                 className: `w-full h-full object-cover`
               }), (0, j.jsx)(`button`, {
                 onClick: () => l(t => t.filter(t => t.id !== e.id)),
-                className: `absolute inset-0 bg-red-500/80 items-center justify-center text-white hidden group-hover:flex`,
+                "aria-label": `Remove ${e.name} from comparison`,
+                className: `absolute inset-0 bg-red-500/70 sm:bg-red-500/80 items-center justify-center text-white flex opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity`,
                 children: (0, j.jsx)(`svg`, {
                   width: `14`,
                   height: `14`,
@@ -12758,13 +12868,13 @@ function $r() {
               })]
             }, e.id))
           }), f && (0, j.jsx)(`div`, {
-            className: `text-elite-red text-sm font-bold uppercase tracking-widest animate-pulse`,
+            className: `text-elite-red text-xs sm:text-sm font-bold uppercase tracking-widest animate-pulse`,
             children: `Drop to Add`
           })]
         }), (0, j.jsx)(`button`, {
           onClick: () => d(!0),
           disabled: c.length === 0,
-          className: `bg-white text-black px-6 py-3 text-xs font-bold uppercase tracking-widest hover:bg-elite-red hover:text-white transition-colors disabled:opacity-50`,
+          className: `bg-white text-black px-4 py-2.5 sm:px-6 sm:py-3 text-xs font-bold uppercase tracking-widest hover:bg-elite-red hover:text-white transition-colors disabled:opacity-50 shrink-0 ml-auto sm:ml-0`,
           children: `Compare Now`
         })]
       })
@@ -12785,7 +12895,7 @@ function $r() {
 }
 function ei() {
   return (0, j.jsxs)(`div`, {
-    className: `relative min-h-screen w-full bg-elite-black font-rubik text-white selection:bg-elite-red selection:text-white overflow-hidden`,
+    className: `relative min-h-screen w-full bg-elite-black font-rubik text-white selection:bg-elite-red selection:text-white overflow-x-clip`,
     children: [(0, j.jsx)(`div`, {
       className: `fixed inset-0 bg-cover bg-center pointer-events-none z-0 bg-black`,
       children: (0, j.jsx)(`video`, {
@@ -12804,25 +12914,25 @@ function ei() {
     }), (0, j.jsx)(`div`, {
       className: `fixed inset-0 bg-gradient-to-b from-black/80 via-black/40 to-black/90 pointer-events-none z-0`
     }), (0, j.jsxs)(`header`, {
-      className: `relative z-20 flex w-full items-center justify-between px-8 py-8 md:px-16 lg:px-24 border-b border-white/5 bg-black/50 backdrop-blur-md sticky top-0`,
+      className: `relative z-20 flex w-full items-center justify-between gap-4 px-4 py-5 sm:px-8 sm:py-8 md:px-16 lg:px-24 border-b border-white/5 bg-black/50 backdrop-blur-md sticky top-0`,
       children: [(0, j.jsxs)(An, {
         to: `/`,
-        className: `flex items-center gap-3 text-elite-silver hover:text-white transition-colors`,
+        className: `flex items-center gap-2 sm:gap-3 text-elite-silver hover:text-white transition-colors shrink-0`,
         children: [(0, j.jsx)(cr, {
-          className: `h-5 w-5`
+          className: `h-4 w-4 sm:h-5 sm:w-5`
         }), (0, j.jsx)(`span`, {
-          className: `text-sm font-bold tracking-widest uppercase`,
+          className: `text-xs sm:text-sm font-bold tracking-wider sm:tracking-widest uppercase`,
           children: `Back to Showroom`
         })]
       }), (0, j.jsxs)(`div`, {
-        className: `flex items-center gap-3`,
+        className: `flex items-center gap-2 sm:gap-3 shrink-0`,
         children: [(0, j.jsxs)(`svg`, {
           width: `24`,
           height: `24`,
           viewBox: `0 0 36 36`,
           fill: `none`,
           xmlns: `http://www.w3.org/2000/svg`,
-          className: `text-white`,
+          className: `text-white h-5 w-5 sm:h-6 sm:w-6`,
           children: [(0, j.jsx)(`path`, {
             d: `M18 2L4 10V26L18 34L32 26V10L18 2Z`,
             stroke: `currentColor`,
@@ -12841,26 +12951,26 @@ function ei() {
             fill: `currentColor`
           })]
         }), (0, j.jsx)(`span`, {
-          className: `text-xl font-bold tracking-[0.2em] uppercase`,
+          className: `text-sm sm:text-xl font-bold tracking-[0.12em] sm:tracking-[0.2em] uppercase`,
           children: `Elite Motors`
         })]
       })]
     }), (0, j.jsxs)(`main`, {
-      className: `relative z-10 max-w-5xl mx-auto px-8 py-16 md:py-24`,
+      className: `relative z-10 max-w-5xl mx-auto px-5 sm:px-8 py-12 sm:py-16 md:py-24`,
       children: [(0, j.jsxs)(`div`, {
-        className: `mb-16`,
+        className: `mb-12 sm:mb-16`,
         children: [(0, j.jsxs)(`h1`, {
-          className: `text-4xl md:text-6xl font-bold uppercase text-tight text-white mb-6`,
+          className: `text-3xl sm:text-4xl md:text-6xl font-bold uppercase text-tight text-white mb-5 sm:mb-6`,
           children: [`The Pursuit of `, (0, j.jsx)(`span`, {
             className: `text-elite-red`,
             children: `Perfection`
           })]
         }), (0, j.jsx)(`p`, {
-          className: `text-xl text-elite-silver font-light leading-relaxed max-w-3xl border-l-2 border-elite-red pl-6`,
+          className: `text-base sm:text-xl text-elite-silver font-light leading-relaxed max-w-3xl border-l-2 border-elite-red pl-4 sm:pl-6`,
           children: `Elite Motors was founded on a singular principle: to provide the world's most discerning individuals with unparalleled access to automotive masterpieces. We do not just sell cars; we curate exclusive, adrenaline-pumping, and luxurious experiences.`
         })]
       }), (0, j.jsxs)(`div`, {
-        className: `grid grid-cols-1 md:grid-cols-3 gap-12 mb-24`,
+        className: `grid grid-cols-1 md:grid-cols-3 gap-10 sm:gap-12 mb-16 sm:mb-24`,
         children: [(0, j.jsxs)(`div`, {
           className: `space-y-4`,
           children: [(0, j.jsx)(`div`, {
@@ -12905,16 +13015,16 @@ function ei() {
           })]
         })]
       }), (0, j.jsxs)(`div`, {
-        className: `glass-card rounded-3xl p-10 md:p-16 text-center`,
+        className: `glass-card rounded-2xl sm:rounded-3xl p-6 sm:p-10 md:p-16 text-center`,
         children: [(0, j.jsx)(`h2`, {
-          className: `text-2xl font-bold uppercase tracking-[0.2em] mb-4`,
+          className: `text-xl sm:text-2xl font-bold uppercase tracking-[0.2em] mb-4`,
           children: `Join the Elite`
         }), (0, j.jsx)(`p`, {
-          className: `text-elite-silver mb-8 max-w-2xl mx-auto`,
+          className: `text-sm sm:text-base text-elite-silver mb-8 max-w-2xl mx-auto`,
           children: `Our showrooms are located in Dubai, Monaco, Miami, and London. Viewing is strictly by appointment only.`
         }), (0, j.jsx)(An, {
           to: `/`,
-          className: `inline-block clip-button bg-elite-red px-10 py-5 text-sm font-bold uppercase tracking-widest text-white transition-transform hover:scale-105 active:scale-95`,
+          className: `inline-block clip-button bg-elite-red px-7 py-4 sm:px-10 sm:py-5 text-xs sm:text-sm font-bold uppercase tracking-widest text-white transition-transform hover:scale-105 active:scale-95`,
           children: `Return to Collection`
         })]
       })]
@@ -12937,7 +13047,7 @@ function ti() {
       }, 1e3);
     };
   return (0, j.jsxs)(`div`, {
-    className: `relative min-h-screen w-full bg-elite-black font-rubik text-white selection:bg-elite-red selection:text-white overflow-hidden`,
+    className: `relative min-h-screen w-full bg-elite-black font-rubik text-white selection:bg-elite-red selection:text-white overflow-x-clip`,
     children: [(0, j.jsx)(`video`, {
       autoPlay: !0,
       loop: !0,
@@ -12951,42 +13061,43 @@ function ti() {
     }), (0, j.jsx)(`div`, {
       className: `fixed inset-0 bg-gradient-to-b from-black/80 via-black/40 to-black/90 pointer-events-none z-0`
     }), (0, j.jsxs)(`header`, {
-      className: `relative z-20 flex w-full items-center justify-between px-8 py-8 md:px-16 lg:px-24 border-b border-white/5 bg-black/50 backdrop-blur-md sticky top-0`,
+      className: `relative z-20 flex w-full items-center justify-between gap-4 px-4 py-5 sm:px-8 sm:py-8 md:px-16 lg:px-24 border-b border-white/5 bg-black/50 backdrop-blur-md sticky top-0`,
       children: [(0, j.jsxs)(An, {
         to: `/`,
-        className: `flex items-center gap-3 text-elite-silver hover:text-white transition-colors`,
+        className: `flex items-center gap-2 sm:gap-3 text-elite-silver hover:text-white transition-colors shrink-0`,
         children: [(0, j.jsx)(cr, {
-          className: `h-5 w-5`
+          className: `h-4 w-4 sm:h-5 sm:w-5`
         }), (0, j.jsx)(`span`, {
-          className: `text-sm font-bold tracking-widest uppercase`,
+          className: `text-xs sm:text-sm font-bold tracking-wider sm:tracking-widest uppercase`,
           children: `Back to Showroom`
         })]
       }), (0, j.jsx)(`div`, {
-        className: `flex items-center gap-3`,
+        className: `flex items-center gap-3 shrink-0`,
         children: (0, j.jsx)(`span`, {
-          className: `text-xl font-bold tracking-[0.2em] uppercase`,
+          className: `text-sm sm:text-xl font-bold tracking-[0.12em] sm:tracking-[0.2em] uppercase`,
           children: `Driver Profile`
         })
       })]
     }), (0, j.jsx)(`main`, {
-      className: `relative z-10 max-w-2xl mx-auto px-8 py-16 md:py-24`,
+      className: `relative z-10 max-w-2xl mx-auto px-4 sm:px-8 py-10 sm:py-16 md:py-24`,
       children: (0, j.jsxs)(`div`, {
-        className: `glass-card rounded-3xl p-8 md:p-12 border border-white/10 shadow-2xl relative overflow-hidden`,
+        className: `glass-card rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-12 border border-white/10 shadow-2xl relative overflow-hidden`,
         children: [(0, j.jsx)(`div`, {
           className: `absolute top-0 right-0 w-64 h-64 bg-elite-red/10 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none`
         }), (0, j.jsxs)(`div`, {
-          className: `flex items-center gap-6 mb-12`,
+          className: `flex items-center gap-4 sm:gap-6 mb-8 sm:mb-12`,
           children: [(0, j.jsx)(`div`, {
-            className: `h-20 w-20 rounded-full bg-white/5 border border-white/20 flex items-center justify-center shadow-inner`,
+            className: `h-14 w-14 sm:h-20 sm:w-20 shrink-0 rounded-full bg-white/5 border border-white/20 flex items-center justify-center shadow-inner`,
             children: (0, j.jsx)(Er, {
-              className: `h-10 w-10 text-elite-silver`
+              className: `h-7 w-7 sm:h-10 sm:w-10 text-elite-silver`
             })
           }), (0, j.jsxs)(`div`, {
+            className: `min-w-0`,
             children: [(0, j.jsx)(`p`, {
               className: `text-xs uppercase tracking-widest text-elite-red mb-1`,
               children: `Authorized Driver`
             }), (0, j.jsx)(`h1`, {
-              className: `text-3xl font-bold text-white uppercase`,
+              className: `text-2xl sm:text-3xl font-bold text-white uppercase break-all`,
               children: e || `Guest`
             })]
           })]
