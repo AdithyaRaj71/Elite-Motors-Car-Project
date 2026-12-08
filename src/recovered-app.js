@@ -10543,22 +10543,123 @@ var Jn = o(e => {
     t.exports = Jn();
   })(),
   Yn = (0, _.createContext)(null),
+  Vo = `elite_motors_users`,
+  So = `elite_motors_session`,
+  Co = e => typeof e == `string` && /^[a-zA-Z][a-zA-Z\s.'-]{1,29}$/.test(e.trim()),
+  wo = () => {
+    try {
+      let e = localStorage.getItem(Vo),
+        t = e ? JSON.parse(e) : [];
+      return Array.isArray(t) ? t : [];
+    } catch {
+      return [];
+    }
+  },
+  To = e => {
+    try {
+      localStorage.setItem(Vo, JSON.stringify(e));
+    } catch {}
+  },
+  Eo = () => {
+    try {
+      let e = sessionStorage.getItem(So);
+      return e ? JSON.parse(e) : null;
+    } catch {
+      return null;
+    }
+  },
   Xn = ({
     children: e
   }) => {
-    let [t, n] = (0, _.useState)(!1),
-      [r, i] = (0, _.useState)(``),
-      [a, o] = (0, _.useState)(`7171`);
+    let n0 = Eo(),
+      [t, n] = (0, _.useState)(Boolean(n0?.username)),
+      [r, i] = (0, _.useState)(n0?.username || ``),
+      a = e => {
+        let t = wo().find(t => t.username.trim().toLowerCase() === e.trim().toLowerCase());
+        return t || null;
+      };
     return (0, j.jsx)(Yn.Provider, {
       value: {
         isAuthenticated: t,
         username: r,
-        login: (e, t) => e && t === a ? (n(!0), i(e), !0) : !1,
+        register: (e, t) => {
+          let o = e.trim();
+          if (!Co(o)) return {
+            ok: !1,
+            error: `Username must be a name using letters only (no numbers).`
+          };
+          if (!/^\d{1,4}$/.test(t)) return {
+            ok: !1,
+            error: `Car number must be 1 to 4 digits.`
+          };
+          let s = wo();
+          if (s.some(e => e.username.trim().toLowerCase() === o.toLowerCase())) return {
+            ok: !1,
+            error: `This name is already registered. Please sign in.`
+          };
+          let c = [...s, {
+            username: o,
+            password: t
+          }];
+          To(c), n(!0), i(o);
+          try {
+            sessionStorage.setItem(So, JSON.stringify({
+              username: o
+            }));
+          } catch {}
+          return {
+            ok: !0
+          };
+        },
+        login: (e, t) => {
+          let o = e.trim();
+          if (!Co(o)) return {
+            ok: !1,
+            error: `Username must be a name using letters only (no numbers).`
+          };
+          let s = a(o);
+          if (!s) return {
+            ok: !1,
+            error: `Account not found. Please sign up first.`
+          };
+          if (s.password !== t) return {
+            ok: !1,
+            error: `Invalid username or car number (password).`
+          };
+          n(!0), i(s.username);
+          try {
+            sessionStorage.setItem(So, JSON.stringify({
+              username: s.username
+            }));
+          } catch {}
+          return {
+            ok: !0
+          };
+        },
         logout: () => {
           n(!1), i(``);
+          try {
+            sessionStorage.removeItem(So);
+          } catch {}
         },
-        updatePassword: e => {
-          o(e);
+        updatePassword: (e, t) => {
+          let o = (t || r || ``).trim();
+          if (!o || !/^\d{1,4}$/.test(e)) return {
+            ok: !1,
+            error: `Car number must be 1 to 4 digits.`
+          };
+          let s = wo(),
+            c = s.findIndex(e => e.username.trim().toLowerCase() === o.toLowerCase());
+          if (c === -1) return {
+            ok: !1,
+            error: `No registered driver found with that name. Please sign up first.`
+          };
+          return s[c] = {
+            ...s[c],
+            password: e
+          }, To(s), {
+            ok: !0
+          };
         }
       },
       children: e
@@ -10908,43 +11009,65 @@ function kr() {
     [n, r] = (0, _.useState)(``),
     [i, a] = (0, _.useState)(!1),
     [o, s] = (0, _.useState)(``),
-    [c, l] = (0, _.useState)(!1),
+    [c, l] = (0, _.useState)(`login`),
     [u, d] = (0, _.useState)(``),
+    [k, B] = (0, _.useState)(``),
     {
       login: f,
+      register: R,
       updatePassword: p
     } = Zn(),
     m = ft(),
-    h = t => {
-      if (t.preventDefault(), !/^\d{1,4}$/.test(n)) {
-        s(`Password must be a number between 1 and 4 digits.`);
-        return;
-      }
-      f(e, n) ? (new Audio(`/login-sound.mp3`).play().catch(e => console.error(`Audio play failed:`, e)), m(`/`)) : (new Audio(`/error-logout-sound.mp3`).play().catch(e => console.error(`Audio play failed:`, e)), s(`Invalid username or car number (password).`));
-    },
     g = () => {
       let e = new Audio(`/register-sound.mp3`);
       e.play().catch(e => console.error(`Audio play failed:`, e)), setTimeout(() => {
         e.pause(), e.currentTime = 0;
       }, 1e3);
+    },
+    h = t => {
+      if (t.preventDefault(), !Co(e)) {
+        s(`Username must be a name using letters only (no numbers).`);
+        return;
+      }
+      if (!/^\d{1,4}$/.test(n)) {
+        s(`Password must be a number between 1 and 4 digits.`);
+        return;
+      }
+      let i = f(e, n);
+      i.ok ? (new Audio(`/login-sound.mp3`).play().catch(e => console.error(`Audio play failed:`, e)), m(`/`)) : (new Audio(`/error-logout-sound.mp3`).play().catch(e => console.error(`Audio play failed:`, e)), s(i.error || `Invalid username or car number (password).`));
+    },
+    b = t => {
+      if (t.preventDefault(), !Co(e)) {
+        s(`Username must be a name using letters only (no numbers).`);
+        return;
+      }
+      if (!/^\d{1,4}$/.test(n)) {
+        s(`Car number must be a number between 1 and 4 digits.`);
+        return;
+      }
+      let i = R(e, n);
+      i.ok ? (g(), m(`/`)) : (new Audio(`/error-logout-sound.mp3`).play().catch(e => console.error(`Audio play failed:`, e)), s(i.error || `Unable to register account.`));
     };
   return (0, j.jsxs)(`div`, {
-    className: `relative min-h-screen w-full flex items-center justify-center overflow-x-hidden overflow-y-auto py-6 bg-black font-rubik`,
-    children: [(0, j.jsx)(`video`, {
-      autoPlay: !0,
-      loop: !0,
-      muted: !0,
-      playsInline: !0,
-      className: `absolute inset-0 h-full w-full object-cover opacity-50`,
-      src: `/login_video.mp4`
+    className: `relative min-h-screen w-full flex flex-col items-center justify-center md:flex-row overflow-x-hidden overflow-y-auto bg-black font-rubik`,
+    children: [(0, j.jsxs)(`div`, {
+      className: `relative w-full aspect-video max-h-[240px] shrink-0 overflow-hidden md:absolute md:inset-0 md:h-full md:max-h-none md:aspect-auto pointer-events-none`,
+      children: [(0, j.jsx)(`video`, {
+        autoPlay: !0,
+        loop: !0,
+        muted: !0,
+        playsInline: !0,
+        className: `h-full w-full object-cover object-center opacity-90 md:opacity-50 pointer-events-none`,
+        src: `/login_video.mp4`
+      }), (0, j.jsx)(`div`, {
+        className: `absolute inset-0 bg-gradient-to-t from-black via-black/35 to-transparent pointer-events-none`
+      })]
     }), (0, j.jsx)(`div`, {
-      className: `absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent`
-    }), (0, j.jsx)(`div`, {
-      className: `relative z-10 w-full max-w-md p-4 sm:p-8`,
+      className: `relative z-10 w-full max-w-md px-4 pb-6 -mt-6 md:mt-0 md:p-8`,
       children: (0, j.jsxs)(`div`, {
-        className: `glass-card rounded-2xl sm:rounded-3xl p-6 sm:p-10 backdrop-blur-xl bg-elite-black/60 border border-white/10 shadow-[0_0_50px_rgba(238,63,44,0.15)]`,
+        className: `glass-card rounded-2xl sm:rounded-3xl p-5 sm:p-10 backdrop-blur-xl bg-elite-black/75 md:bg-elite-black/60 border border-white/10 shadow-[0_0_50px_rgba(238,63,44,0.15)]`,
         children: [(0, j.jsxs)(`div`, {
-          className: `text-center mb-8 sm:mb-10`,
+          className: `text-center mb-6 sm:mb-8`,
           children: [(0, j.jsxs)(`h1`, {
             className: `text-2xl sm:text-3xl font-bold uppercase tracking-[0.2em] text-white mb-2`,
             children: [`Elite `, (0, j.jsx)(`span`, {
@@ -10952,21 +11075,68 @@ function kr() {
               children: `Motors`
             })]
           }), (0, j.jsx)(`p`, {
-            className: `text-elite-silver text-sm tracking-wider uppercase`,
-            children: c ? `Reset Access Code` : `Authorized Access Only`
+            className: `text-elite-silver text-xs sm:text-sm tracking-wider uppercase`,
+            children: c === `forgot` ? `Reset Access Code` : c === `signup` ? `Register Driver Profile` : `Registered Drivers Only`
           })]
-        }), c ? (0, j.jsxs)(`form`, {
+        }), c !== `forgot` && (0, j.jsxs)(`div`, {
+          className: `grid grid-cols-2 gap-2 p-1 mb-6 rounded-xl bg-white/5 border border-white/10`,
+          children: [(0, j.jsx)(`button`, {
+            type: `button`,
+            onClick: () => {
+              s(``), l(`login`);
+            },
+            className: `py-2.5 rounded-lg text-xs font-bold uppercase tracking-widest transition-all ${c === `login` ? `bg-elite-red text-white shadow-md` : `text-elite-silver hover:text-white`}`,
+            children: `Sign In`
+          }), (0, j.jsx)(`button`, {
+            type: `button`,
+            onClick: () => {
+              s(``), l(`signup`);
+            },
+            className: `py-2.5 rounded-lg text-xs font-bold uppercase tracking-widest transition-all ${c === `signup` ? `bg-elite-red text-white shadow-md` : `text-elite-silver hover:text-white`}`,
+            children: `Sign Up`
+          })]
+        }), c === `forgot` ? (0, j.jsxs)(`form`, {
           onSubmit: e => {
-            if (e.preventDefault(), g(), !/^\d{1,4}$/.test(u)) {
+            if (e.preventDefault(), !Co(k)) {
+              s(`Username must be a name using letters only (no numbers).`);
+              return;
+            }
+            if (!/^\d{1,4}$/.test(u)) {
               s(`Car number must be a number between 1 and 4 digits.`);
               return;
             }
-            p(u), l(!1), s(``), r(u);
+            let n = p(u, k);
+            if (!n.ok) {
+              s(n.error || `Account not found.`);
+              return;
+            }
+            g(), t(k.trim()), l(`login`), s(``), r(u), d(``), B(``);
           },
-          className: `space-y-6`,
+          className: `space-y-5`,
           children: [o && (0, j.jsx)(`div`, {
-            className: `text-elite-red text-sm text-center font-medium bg-elite-red/10 py-2 rounded-lg`,
+            className: `text-elite-red text-sm text-center font-medium bg-elite-red/10 py-2 px-3 rounded-lg`,
             children: o
+          }), (0, j.jsxs)(`div`, {
+            className: `space-y-1`,
+            children: [(0, j.jsx)(`label`, {
+              className: `text-xs uppercase tracking-widest text-elite-silver ml-1`,
+              children: `Registered Driver Name`
+            }), (0, j.jsxs)(`div`, {
+              className: `relative`,
+              children: [(0, j.jsx)(`div`, {
+                className: `absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none`,
+                children: (0, j.jsx)(Er, {
+                  className: `h-5 w-5 text-white/40`
+                })
+              }), (0, j.jsx)(`input`, {
+                type: `text`,
+                required: !0,
+                value: k,
+                onChange: e => B(e.target.value),
+                className: `w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white placeholder-white/30 focus:outline-none focus:border-elite-red transition-colors`,
+                placeholder: `e.g. Alex Mercer`
+              })]
+            })]
           }), (0, j.jsxs)(`div`, {
             className: `space-y-1`,
             children: [(0, j.jsx)(`label`, {
@@ -10985,7 +11155,7 @@ function kr() {
                 value: u,
                 onChange: e => d(e.target.value),
                 className: `w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white placeholder-white/30 focus:outline-none focus:border-elite-red transition-colors`,
-                placeholder: `Enter new number`
+                placeholder: `Enter new 1-4 digit number`
               })]
             })]
           }), (0, j.jsx)(`button`, {
@@ -10997,23 +11167,23 @@ function kr() {
             children: (0, j.jsx)(`button`, {
               type: `button`,
               onClick: () => {
-                s(``), l(!1);
+                s(``), l(`login`);
               },
               className: `text-xs text-elite-silver hover:text-white underline transition-colors uppercase tracking-widest`,
               children: `Back to Login`
             })
           })]
         }) : (0, j.jsxs)(`form`, {
-          onSubmit: h,
-          className: `space-y-6`,
+          onSubmit: c === `signup` ? b : h,
+          className: `space-y-5`,
           children: [o && (0, j.jsx)(`div`, {
-            className: `text-elite-red text-sm text-center font-medium bg-elite-red/10 py-2 rounded-lg`,
+            className: `text-elite-red text-sm text-center font-medium bg-elite-red/10 py-2 px-3 rounded-lg`,
             children: o
           }), (0, j.jsxs)(`div`, {
             className: `space-y-1`,
             children: [(0, j.jsx)(`label`, {
               className: `text-xs uppercase tracking-widest text-elite-silver ml-1`,
-              children: `Username`
+              children: `Driver Name (Username)`
             }), (0, j.jsxs)(`div`, {
               className: `relative`,
               children: [(0, j.jsx)(`div`, {
@@ -11027,7 +11197,7 @@ function kr() {
                 value: e,
                 onChange: e => t(e.target.value),
                 className: `w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white placeholder-white/30 focus:outline-none focus:border-elite-red transition-colors`,
-                placeholder: `Enter username`
+                placeholder: `e.g. Alex Mercer`
               })]
             })]
           }), (0, j.jsxs)(`div`, {
@@ -11063,16 +11233,36 @@ function kr() {
           }), (0, j.jsx)(`button`, {
             type: `submit`,
             className: `clip-button w-full bg-elite-red py-4 text-sm font-bold uppercase tracking-wider text-white transition-transform hover:scale-105 active:scale-95 mt-4`,
-            children: `Ignition Start`
-          }), (0, j.jsx)(`div`, {
-            className: `text-center mt-6`,
+            children: c === `signup` ? `Sign Up & Start` : `Ignition Start`
+          }), c === `login` ? (0, j.jsxs)(`div`, {
+            className: `space-y-3 pt-2`,
+            children: [(0, j.jsx)(`button`, {
+              type: `button`,
+              onClick: () => {
+                s(``), l(`signup`);
+              },
+              className: `w-full py-3 rounded-xl border border-white/15 bg-white/5 text-xs font-bold uppercase tracking-widest text-white hover:border-elite-red hover:bg-elite-red/10 transition-colors`,
+              children: `New Driver? Sign Up`
+            }), (0, j.jsx)(`div`, {
+              className: `text-center`,
+              children: (0, j.jsx)(`button`, {
+                type: `button`,
+                onClick: () => {
+                  s(``), B(e), l(`forgot`);
+                },
+                className: `text-xs text-elite-silver hover:text-white underline transition-colors uppercase tracking-widest`,
+                children: `Forgot Car Number?`
+              })
+            })]
+          }) : (0, j.jsx)(`div`, {
+            className: `text-center pt-2`,
             children: (0, j.jsx)(`button`, {
               type: `button`,
               onClick: () => {
-                s(``), l(!0);
+                s(``), l(`login`);
               },
               className: `text-xs text-elite-silver hover:text-white underline transition-colors uppercase tracking-widest`,
-              children: `Forgot Car Number?`
+              children: `Already Registered? Sign In`
             })
           })]
         })]
@@ -12561,7 +12751,12 @@ function $r() {
     } = Zn(),
     h = Zr(.4),
     g = 1 + Zr(5e-4),
-    {
+    [Y, q] = (0, _.useState)(() => typeof window != `undefined` ? window.innerWidth >= 768 : !0);
+  (0, _.useEffect)(() => {
+    let e = () => q(window.innerWidth >= 768);
+    return window.addEventListener(`resize`, e), () => window.removeEventListener(`resize`, e);
+  }, []);
+  let {
       ref: v,
       isInView: y
     } = Qr({
@@ -12619,17 +12814,17 @@ function $r() {
         backgroundImage: `url(${ne})`
       },
       children: [(0, j.jsx)(`div`, {
-        className: `absolute inset-0 h-[120%] w-full -top-[10%] will-change-transform`,
-        style: {
+        className: `absolute inset-0 h-full w-full md:h-[120%] md:-top-[10%] will-change-transform`,
+        style: Y ? {
           transform: `translateY(${h}px) scale(${g})`
-        },
+        } : void 0,
         children: (0, j.jsx)(`video`, {
           autoPlay: !0,
           loop: !0,
           muted: !0,
           playsInline: !0,
           poster: ne,
-          className: `absolute inset-0 h-full w-full object-cover transition-opacity duration-1000`,
+          className: `absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000`,
           src: `https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260227_042027_c4b2f2ea-1c7c-4d6e-9e3d-81a78063703f.mp4`,
           onError: e => {
             e.target.style.opacity = `0`, setTimeout(() => {
@@ -12637,6 +12832,8 @@ function $r() {
             }, 1e3);
           }
         })
+      }), (0, j.jsx)(`div`, {
+        className: `absolute inset-0 bg-gradient-to-b from-black/75 via-black/45 to-elite-black md:from-black/40 md:via-black/20 md:to-elite-black pointer-events-none z-0`
       }), (0, j.jsxs)(`header`, {
         className: `relative z-30 flex w-full items-center justify-between px-5 py-5 sm:px-8 sm:py-6 md:px-16 md:py-8 lg:px-24`,
         children: [(0, j.jsxs)(`div`, {
@@ -12720,7 +12917,7 @@ function $r() {
         })]
       }), (0, j.jsx)(`main`, {
         ref: v,
-        className: `relative z-10 flex-1 flex flex-col justify-center sm:justify-start px-5 sm:px-8 md:px-16 lg:px-24 pt-6 pb-20 sm:mt-16 md:mt-24 sm:pb-24 transition-all duration-1000 transform ${y ? `opacity-100 translate-y-0` : `opacity-0 translate-y-10`}`,
+        className: `relative z-10 flex-1 flex flex-col justify-center sm:justify-start px-5 sm:px-8 md:px-16 lg:px-24 pt-6 pb-20 sm:mt-16 md:mt-24 sm:pb-24 transition-all duration-700 transform ${y || !Y ? `opacity-100 translate-y-0` : `opacity-0 translate-y-10`}`,
         children: (0, j.jsxs)(`div`, {
           className: `max-w-4xl space-y-6 sm:space-y-8`,
           children: [(0, j.jsx)(`h1`, {
@@ -12766,7 +12963,7 @@ function $r() {
         className: `max-w-[1400px] mx-auto`,
         children: [(0, j.jsxs)(`div`, {
           ref: b,
-          className: `mb-10 sm:mb-16 md:mb-24 flex flex-col md:flex-row md:items-end justify-between gap-6 sm:gap-8 transition-all duration-700 transform ${x ? `opacity-100 translate-x-0` : `opacity-0 -translate-x-10`}`,
+          className: `mb-10 sm:mb-16 md:mb-24 flex flex-col md:flex-row md:items-end justify-between gap-6 sm:gap-8 transition-all duration-700 transform ${x ? `opacity-100 translate-y-0 md:translate-x-0` : `opacity-0 translate-y-6 md:translate-y-0 md:-translate-x-10`}`,
           children: [(0, j.jsxs)(`div`, {
             children: [(0, j.jsx)(`h2`, {
               className: `text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-elite-red mb-3 sm:mb-4`,
@@ -12903,7 +13100,7 @@ function ei() {
         loop: !0,
         muted: !0,
         playsInline: !0,
-        className: `absolute inset-0 h-full w-full object-cover opacity-40 transition-opacity duration-1000`,
+        className: `absolute inset-0 h-full w-full object-contain object-center md:object-cover opacity-55 md:opacity-40 transition-opacity duration-1000`,
         src: `/about-bg.mp4`,
         onError: e => {
           e.target.style.opacity = `0`, setTimeout(() => {
@@ -13053,7 +13250,7 @@ function ti() {
       loop: !0,
       muted: !0,
       playsInline: !0,
-      className: `fixed inset-0 h-full w-full object-cover opacity-70 mix-blend-screen pointer-events-none z-0`,
+      className: `fixed inset-0 h-full w-full object-contain object-center md:object-cover opacity-70 mix-blend-screen pointer-events-none z-0`,
       src: `/profile_flame.mp4`,
       onError: e => {
         e.target.style.display = `none`;
@@ -13115,7 +13312,8 @@ function ti() {
                   s(`Password must be a number between 1 and 4 digits.`);
                   return;
                 }
-                n(i), s(`Car number updated successfully!`), a(``), setTimeout(() => s(``), 3e3);
+                let t = n(i);
+                t?.ok === !1 ? s(t.error || `Unable to update car number.`) : (s(`Car number updated successfully!`), a(``), setTimeout(() => s(``), 3e3));
               },
               className: `space-y-4 max-w-sm`,
               children: [o && (0, j.jsx)(`div`, {
