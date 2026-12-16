@@ -10574,6 +10574,7 @@ var Jn = o(e => {
     let n0 = Eo(),
       [t, n] = (0, _.useState)(Boolean(n0?.username)),
       [r, i] = (0, _.useState)(n0?.username || ``),
+      [jl, sjl] = (0, _.useState)(!1),
       a = e => {
         let t = wo().find(t => t.username.trim().toLowerCase() === e.trim().toLowerCase());
         return t || null;
@@ -10582,6 +10583,8 @@ var Jn = o(e => {
       value: {
         isAuthenticated: t,
         username: r,
+        justLoggedIn: jl,
+        clearLoginTransition: () => sjl(!1),
         register: (e, t) => {
           let o = e.trim();
           if (!Co(o)) return {
@@ -10601,7 +10604,7 @@ var Jn = o(e => {
             username: o,
             password: t
           }];
-          To(c), n(!0), i(o);
+          To(c), n(!0), i(o), sjl(!0);
           try {
             sessionStorage.setItem(So, JSON.stringify({
               username: o
@@ -10626,7 +10629,7 @@ var Jn = o(e => {
             ok: !1,
             error: `Invalid username or car number (password).`
           };
-          n(!0), i(s.username);
+          n(!0), i(s.username), sjl(!0);
           try {
             sessionStorage.setItem(So, JSON.stringify({
               username: s.username
@@ -10637,7 +10640,7 @@ var Jn = o(e => {
           };
         },
         logout: () => {
-          n(!1), i(``);
+          n(!1), i(``), sjl(!1);
           try {
             sessionStorage.removeItem(So);
           } catch {}
@@ -11004,6 +11007,331 @@ var Jn = o(e => {
     d: `M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z`,
     key: `1xq2db`
   }]]);
+function EliteCrestLogo({
+  className: e = `w-9 h-9`
+}) {
+  return (0, j.jsxs)(`svg`, {
+    viewBox: `0 0 64 64`,
+    fill: `none`,
+    xmlns: `http://www.w3.org/2000/svg`,
+    className: e,
+    children: [(0, j.jsx)(`path`, {
+      d: `M32 5L55 14.5V33C55 46 45 55.2 32 59.5C19 55.2 9 46 9 33V14.5L32 5Z`,
+      stroke: `currentColor`,
+      strokeWidth: `2.2`,
+      strokeLinejoin: `round`
+    }), (0, j.jsx)(`path`, {
+      d: `M32 9.5L50.5 17.2V32.5C50.5 43 42.3 50.8 32 54.5C21.7 50.8 13.5 43 13.5 32.5V17.2L32 9.5Z`,
+      stroke: `currentColor`,
+      strokeOpacity: `0.38`,
+      strokeWidth: `1.1`,
+      strokeLinejoin: `round`
+    }), (0, j.jsx)(`path`, {
+      d: `M15.5 24.5L28 29.5L25.5 32.5L15.5 29.2Z`,
+      fill: `currentColor`
+    }), (0, j.jsx)(`path`, {
+      d: `M48.5 24.5L36 29.5L38.5 32.5L48.5 29.2Z`,
+      fill: `currentColor`
+    }), (0, j.jsx)(`path`, {
+      d: `M17.5 34.5L26 36.2L24.2 38.6L17.5 37Z`,
+      fill: `currentColor`,
+      fillOpacity: `0.65`
+    }), (0, j.jsx)(`path`, {
+      d: `M46.5 34.5L38 36.2L39.8 38.6L46.5 37Z`,
+      fill: `currentColor`,
+      fillOpacity: `0.65`
+    }), (0, j.jsx)(`path`, {
+      d: `M32 14.5L38.2 26.2L32 23.2L25.8 26.2Z`,
+      fill: `#ee3f2c`
+    }), (0, j.jsx)(`path`, {
+      d: `M32 48.5L24.5 34.5L32 38.2L39.5 34.5Z`,
+      fill: `#ee3f2c`
+    }), (0, j.jsx)(`circle`, {
+      cx: `32`,
+      cy: `30.5`,
+      r: `2.4`,
+      fill: `currentColor`
+    })]
+  });
+}
+function CarBrandLogo({
+  brand: e,
+  className: t = `w-8 h-8`
+}) {
+  let n = (e || ``).toLowerCase();
+  if (n.includes(`rolls`)) return (0, j.jsxs)(`svg`, {
+    viewBox: `0 0 64 64`,
+    fill: `none`,
+    className: t,
+    children: [(0, j.jsx)(`rect`, {
+      x: `14`,
+      y: `8`,
+      width: `36`,
+      height: `48`,
+      rx: `4`,
+      stroke: `currentColor`,
+      strokeWidth: `2`
+    }), (0, j.jsx)(`path`, {
+      d: `M18 15H46M18 49H46`,
+      stroke: `currentColor`,
+      strokeWidth: `1.5`,
+      strokeOpacity: `0.7`
+    }), (0, j.jsx)(`path`, {
+      d: `M23 42V22H31C34.5 22 36.5 24 36.5 27C36.5 29.8 34.5 31.8 31 32H23M31 32L36.5 42`,
+      stroke: `currentColor`,
+      strokeWidth: `2.2`,
+      strokeLinecap: `round`,
+      strokeLinejoin: `round`
+    }), (0, j.jsx)(`path`, {
+      d: `M30 42V22H38C41.5 22 43.5 24 43.5 27C43.5 29.8 41.5 31.8 38 32H30M38 32L43.5 42`,
+      stroke: `#ee3f2c`,
+      strokeWidth: `2`,
+      strokeLinecap: `round`,
+      strokeLinejoin: `round`
+    })]
+  });
+  if (n.includes(`ferrari`)) return (0, j.jsxs)(`svg`, {
+    viewBox: `0 0 64 64`,
+    fill: `none`,
+    className: t,
+    children: [(0, j.jsx)(`path`, {
+      d: `M14 8H50V33C50 45 32 56 32 56C32 56 14 45 14 33V8Z`,
+      stroke: `currentColor`,
+      strokeWidth: `2.2`,
+      strokeLinejoin: `round`
+    }), (0, j.jsx)(`path`, {
+      d: `M18 14H46`,
+      stroke: `#ee3f2c`,
+      strokeWidth: `2.5`,
+      strokeLinecap: `round`
+    }), (0, j.jsx)(`path`, {
+      d: `M36 21C33 21 31 24 30 27L25 32L28 34L24 41L31 38L34 45L37 39L41 42L38 34C40 31 41 27 38 23Z`,
+      fill: `currentColor`
+    })]
+  });
+  if (n.includes(`lamborghini`)) return (0, j.jsxs)(`svg`, {
+    viewBox: `0 0 64 64`,
+    fill: `none`,
+    className: t,
+    children: [(0, j.jsx)(`path`, {
+      d: `M13 11L32 7L51 11L49 36L32 57L15 36L13 11Z`,
+      stroke: `currentColor`,
+      strokeWidth: `2.2`,
+      strokeLinejoin: `round`
+    }), (0, j.jsx)(`path`, {
+      d: `M21 24L27 20L32 24L37 20L43 24L38 30L42 40L32 45L22 40L26 30L21 24Z`,
+      fill: `#ee3f2c`,
+      fillOpacity: `0.9`
+    }), (0, j.jsx)(`path`, {
+      d: `M25 18L29 22M39 18L35 22`,
+      stroke: `currentColor`,
+      strokeWidth: `2`,
+      strokeLinecap: `round`
+    })]
+  });
+  if (n.includes(`bentley`)) return (0, j.jsxs)(`svg`, {
+    viewBox: `0 0 64 64`,
+    fill: `none`,
+    className: t,
+    children: [(0, j.jsx)(`path`, {
+      d: `M4 25H22L20 29H7M6 31H21L19 35H10M9 37H21`,
+      stroke: `currentColor`,
+      strokeWidth: `2`,
+      strokeLinecap: `round`
+    }), (0, j.jsx)(`path`, {
+      d: `M60 25H42L44 29H57M58 31H43L45 35H54M55 37H43`,
+      stroke: `currentColor`,
+      strokeWidth: `2`,
+      strokeLinecap: `round`
+    }), (0, j.jsx)(`circle`, {
+      cx: `32`,
+      cy: `32`,
+      r: `11`,
+      stroke: `currentColor`,
+      strokeWidth: `2.2`
+    }), (0, j.jsx)(`path`, {
+      d: `M29 26V38H33.5C35.5 38 36.8 36.8 36.8 35C36.8 33.4 35.8 32.3 34.2 32C35.5 31.6 36.3 30.6 36.3 29.2C36.3 27.4 35 26 33 26H29ZM29 32H33.5`,
+      stroke: `#ee3f2c`,
+      strokeWidth: `2`,
+      strokeLinecap: `round`,
+      strokeLinejoin: `round`
+    })]
+  });
+  if (n.includes(`porsche`)) return (0, j.jsxs)(`svg`, {
+    viewBox: `0 0 64 64`,
+    fill: `none`,
+    className: t,
+    children: [(0, j.jsx)(`path`, {
+      d: `M14 9H50V33C50 45.5 32 56 32 56C32 56 14 45.5 14 33V9Z`,
+      stroke: `currentColor`,
+      strokeWidth: `2.2`,
+      strokeLinejoin: `round`
+    }), (0, j.jsx)(`path`, {
+      d: `M32 16V48M18 30H46`,
+      stroke: `currentColor`,
+      strokeWidth: `1.5`,
+      strokeOpacity: `0.6`
+    }), (0, j.jsx)(`rect`, {
+      x: `25`,
+      y: `23`,
+      width: `14`,
+      height: `14`,
+      rx: `2`,
+      stroke: `#ee3f2c`,
+      strokeWidth: `2`
+    }), (0, j.jsx)(`path`, {
+      d: `M19 20H27M19 24H27M37 36H45M37 40H45`,
+      stroke: `currentColor`,
+      strokeWidth: `2`,
+      strokeLinecap: `round`
+    })]
+  });
+  if (n.includes(`bugatti`)) return (0, j.jsxs)(`svg`, {
+    viewBox: `0 0 64 64`,
+    fill: `none`,
+    className: t,
+    children: [(0, j.jsx)(`ellipse`, {
+      cx: `32`,
+      cy: `32`,
+      rx: `26`,
+      ry: `16`,
+      stroke: `currentColor`,
+      strokeWidth: `2.2`
+    }), (0, j.jsx)(`ellipse`, {
+      cx: `32`,
+      cy: `32`,
+      rx: `22`,
+      ry: `12`,
+      stroke: `#ee3f2c`,
+      strokeWidth: `1.4`,
+      strokeDasharray: `2.5 2.5`
+    }), (0, j.jsx)(`path`, {
+      d: `M21 27H29M21 32H28M21 37H29M21 27V37M33 27V37H39.5C41.5 37 42.8 35.8 42.8 34.2C42.8 32.8 41.8 32 40.5 31.8C41.6 31.4 42.3 30.5 42.3 29.3C42.3 27.9 41 27 39 27H33ZM33 32H39.5`,
+      stroke: `currentColor`,
+      strokeWidth: `2`,
+      strokeLinecap: `round`,
+      strokeLinejoin: `round`
+    })]
+  });
+  if (n.includes(`maybach`)) return (0, j.jsxs)(`svg`, {
+    viewBox: `0 0 64 64`,
+    fill: `none`,
+    className: t,
+    children: [(0, j.jsx)(`circle`, {
+      cx: `32`,
+      cy: `32`,
+      r: `23`,
+      stroke: `currentColor`,
+      strokeWidth: `2`
+    }), (0, j.jsx)(`path`, {
+      d: `M16 42L26 20L32 33L38 20L48 42`,
+      stroke: `currentColor`,
+      strokeWidth: `2.2`,
+      strokeLinecap: `round`,
+      strokeLinejoin: `round`
+    }), (0, j.jsx)(`path`, {
+      d: `M21 44L28 29L32 38L36 29L43 44`,
+      stroke: `#ee3f2c`,
+      strokeWidth: `2`,
+      strokeLinecap: `round`,
+      strokeLinejoin: `round`
+    })]
+  });
+  if (n.includes(`aston`)) return (0, j.jsxs)(`svg`, {
+    viewBox: `0 0 64 64`,
+    fill: `none`,
+    className: t,
+    children: [(0, j.jsx)(`path`, {
+      d: `M4 24H60L53 31H11L4 24Z`,
+      stroke: `currentColor`,
+      strokeWidth: `2`,
+      strokeLinejoin: `round`
+    }), (0, j.jsx)(`path`, {
+      d: `M11 31L16 37H48L53 31`,
+      stroke: `currentColor`,
+      strokeWidth: `1.8`,
+      strokeLinejoin: `round`
+    }), (0, j.jsx)(`path`, {
+      d: `M14 27.5H24M40 27.5H50`,
+      stroke: `currentColor`,
+      strokeWidth: `1.6`,
+      strokeLinecap: `round`
+    }), (0, j.jsx)(`rect`, {
+      x: `26`,
+      y: `25`,
+      width: `12`,
+      height: `6`,
+      rx: `1.5`,
+      fill: `#ee3f2c`
+    })]
+  });
+  if (n.includes(`mclaren`)) return (0, j.jsxs)(`svg`, {
+    viewBox: `0 0 64 64`,
+    fill: `none`,
+    className: t,
+    children: [(0, j.jsx)(`path`, {
+      d: `M10 41C21 27 37 18 55 19C46 27 34 34 23 42C19 45 14 45 10 41Z`,
+      fill: `#ee3f2c`
+    }), (0, j.jsx)(`path`, {
+      d: `M14 39C25 27 39 21 52 21`,
+      stroke: `currentColor`,
+      strokeWidth: `2`,
+      strokeLinecap: `round`
+    })]
+  });
+  if (n.includes(`pagani`)) return (0, j.jsxs)(`svg`, {
+    viewBox: `0 0 64 64`,
+    fill: `none`,
+    className: t,
+    children: [(0, j.jsx)(`ellipse`, {
+      cx: `32`,
+      cy: `32`,
+      rx: `25`,
+      ry: `14`,
+      stroke: `currentColor`,
+      strokeWidth: `2.2`
+    }), (0, j.jsx)(`path`, {
+      d: `M12 29H52M12 35H52`,
+      stroke: `#ee3f2c`,
+      strokeWidth: `2`,
+      strokeLinecap: `round`
+    }), (0, j.jsx)(`circle`, {
+      cx: `32`,
+      cy: `32`,
+      r: `4.5`,
+      fill: `currentColor`
+    })]
+  });
+  if (n.includes(`bmw`)) return (0, j.jsxs)(`svg`, {
+    viewBox: `0 0 64 64`,
+    fill: `none`,
+    className: t,
+    children: [(0, j.jsx)(`circle`, {
+      cx: `32`,
+      cy: `32`,
+      r: `23`,
+      stroke: `currentColor`,
+      strokeWidth: `2.2`
+    }), (0, j.jsx)(`circle`, {
+      cx: `32`,
+      cy: `32`,
+      r: `15`,
+      stroke: `currentColor`,
+      strokeWidth: `1.8`
+    }), (0, j.jsx)(`path`, {
+      d: `M32 17A15 15 0 0 1 47 32H32V17Z`,
+      fill: `#ee3f2c`,
+      fillOpacity: `0.9`
+    }), (0, j.jsx)(`path`, {
+      d: `M32 47A15 15 0 0 1 17 32H32V47Z`,
+      fill: `currentColor`,
+      fillOpacity: `0.85`
+    })]
+  });
+  return (0, j.jsx)(EliteCrestLogo, {
+    className: t
+  });
+}
 function kr() {
   let [e, t] = (0, _.useState)(``),
     [n, r] = (0, _.useState)(``),
@@ -11012,13 +11340,22 @@ function kr() {
     [c, l] = (0, _.useState)(`login`),
     [u, d] = (0, _.useState)(``),
     [k, B] = (0, _.useState)(``),
+    [dOpen, sdOpen] = (0, _.useState)(!1),
+    [dDone, sdDone] = (0, _.useState)(!1),
     {
       login: f,
       register: R,
       updatePassword: p
     } = Zn(),
-    m = ft(),
-    g = () => {
+    m = ft();
+  (0, _.useEffect)(() => {
+    let e = setTimeout(() => sdOpen(!0), 350),
+      t = setTimeout(() => sdDone(!0), 1500);
+    return () => {
+      clearTimeout(e), clearTimeout(t);
+    };
+  }, []);
+  let g = () => {
       let e = new Audio(`/register-sound.mp3`);
       e.play().catch(e => console.error(`Audio play failed:`, e)), setTimeout(() => {
         e.pause(), e.currentTime = 0;
@@ -11049,50 +11386,80 @@ function kr() {
       i.ok ? (g(), m(`/`)) : (new Audio(`/error-logout-sound.mp3`).play().catch(e => console.error(`Audio play failed:`, e)), s(i.error || `Unable to register account.`));
     };
   return (0, j.jsxs)(`div`, {
-    className: `relative min-h-screen w-full flex flex-col items-center justify-center md:flex-row overflow-x-hidden overflow-y-auto bg-black font-rubik`,
-    children: [(0, j.jsxs)(`div`, {
-      className: `relative w-full aspect-video max-h-[240px] shrink-0 overflow-hidden md:absolute md:inset-0 md:h-full md:max-h-none md:aspect-auto pointer-events-none`,
+    className: `relative min-h-[100dvh] w-full flex flex-col items-center justify-center md:flex-row overflow-x-hidden overflow-y-auto py-3 md:py-0 bg-black font-rubik`,
+    children: [!dDone && (0, j.jsxs)(`div`, {
+      className: `fixed inset-0 z-50 flex overflow-hidden ${dOpen ? `pointer-events-none` : `pointer-events-auto`}`,
+      children: [(0, j.jsx)(`div`, {
+        className: `relative w-1/2 h-full bg-gradient-to-br from-zinc-950 via-black to-zinc-900 border-r border-elite-red/60 shadow-[10px_0_40px_rgba(238,63,44,0.2)] transition-transform duration-[1100ms] ease-[cubic-bezier(0.77,0,0.175,1)] ${dOpen ? `-translate-x-full` : `translate-x-0`}`,
+        children: (0, j.jsx)(`div`, {
+          className: `absolute right-3 sm:right-5 top-0 bottom-0 w-[2px] bg-gradient-to-b from-transparent via-blue-500/40 to-transparent`
+        })
+      }), (0, j.jsx)(`div`, {
+        className: `relative w-1/2 h-full bg-gradient-to-bl from-zinc-950 via-black to-zinc-900 border-l border-elite-red/60 shadow-[-10px_0_40px_rgba(238,63,44,0.2)] transition-transform duration-[1100ms] ease-[cubic-bezier(0.77,0,0.175,1)] ${dOpen ? `translate-x-full` : `translate-x-0`}`,
+        children: (0, j.jsx)(`div`, {
+          className: `absolute left-3 sm:left-5 top-0 bottom-0 w-[2px] bg-gradient-to-b from-transparent via-elite-red/50 to-transparent`
+        })
+      }), (0, j.jsxs)(`div`, {
+        className: `absolute inset-0 flex flex-col items-center justify-center transition-all duration-700 ${dOpen ? `opacity-0 scale-125` : `opacity-100 scale-100`}`,
+        children: [(0, j.jsx)(`div`, {
+          className: `w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-black/90 border border-white/20 flex items-center justify-center shadow-[0_0_50px_rgba(238,63,44,0.45)] mb-4`,
+          children: (0, j.jsx)(CarBrandLogo, {
+            brand: `BMW`,
+            className: `w-11 h-11 sm:w-14 sm:h-14 text-white`
+          })
+        }), (0, j.jsx)(`p`, {
+          className: `text-[11px] sm:text-xs font-bold uppercase tracking-[0.35em] pl-[0.35em] text-elite-silver text-center`,
+          children: `BMW Performance Lounge`
+        })]
+      })]
+    }), (0, j.jsxs)(`div`, {
+      className: `relative w-full aspect-video max-h-[205px] sm:max-h-[235px] shrink-0 overflow-hidden md:absolute md:inset-0 md:h-full md:max-h-none md:aspect-auto pointer-events-none`,
       children: [(0, j.jsx)(`video`, {
         autoPlay: !0,
         loop: !0,
         muted: !0,
         playsInline: !0,
-        className: `h-full w-full object-cover object-center opacity-90 md:opacity-50 pointer-events-none`,
+        className: `h-full w-full object-cover object-center -translate-x-[0.8%] transition-all duration-[1400ms] ease-out ${dOpen ? `scale-[1.04] opacity-95 md:opacity-65` : `scale-[1.10] opacity-40`}`,
         src: `/login_video.mp4`
       }), (0, j.jsx)(`div`, {
         className: `absolute inset-0 bg-gradient-to-t from-black via-black/35 to-transparent pointer-events-none`
       })]
     }), (0, j.jsx)(`div`, {
-      className: `relative z-10 w-full max-w-md px-4 pb-6 -mt-6 md:mt-0 md:p-8`,
+      className: `relative z-10 w-full max-w-md px-4 pb-4 -mt-5 sm:-mt-6 md:mt-0 md:p-4 transition-all duration-700 delay-300 ${dOpen ? `opacity-100 translate-y-0` : `opacity-0 translate-y-4`}`,
       children: (0, j.jsxs)(`div`, {
-        className: `glass-card rounded-2xl sm:rounded-3xl p-5 sm:p-10 backdrop-blur-xl bg-elite-black/75 md:bg-elite-black/60 border border-white/10 shadow-[0_0_50px_rgba(238,63,44,0.15)]`,
+        className: `glass-card rounded-2xl sm:rounded-3xl p-5 sm:p-6 backdrop-blur-xl bg-elite-black/75 md:bg-elite-black/60 border border-white/10 shadow-[0_0_50px_rgba(238,63,44,0.15)]`,
         children: [(0, j.jsxs)(`div`, {
-          className: `text-center mb-6 sm:mb-8`,
-          children: [(0, j.jsxs)(`h1`, {
-            className: `text-2xl sm:text-3xl font-bold uppercase tracking-[0.2em] text-white mb-2`,
+          className: `flex flex-col items-center text-center mb-3 sm:mb-4`,
+          children: [(0, j.jsx)(`div`, {
+            className: `flex items-center justify-center mb-2 mx-auto`,
+            children: (0, j.jsx)(EliteCrestLogo, {
+              className: `h-9 w-9 sm:h-10 sm:w-10 mx-auto block text-white drop-shadow-[0_0_16px_rgba(238,63,44,0.45)]`
+            })
+          }), (0, j.jsxs)(`h1`, {
+            className: `text-xl sm:text-2xl font-bold uppercase tracking-[0.2em] pl-[0.2em] text-white mb-1 text-center`,
             children: [`Elite `, (0, j.jsx)(`span`, {
               className: `text-elite-red`,
               children: `Motors`
             })]
           }), (0, j.jsx)(`p`, {
-            className: `text-elite-silver text-xs sm:text-sm tracking-wider uppercase`,
+            className: `text-elite-silver text-[11px] sm:text-xs tracking-[0.18em] pl-[0.18em] uppercase text-center`,
             children: c === `forgot` ? `Reset Access Code` : c === `signup` ? `Register Driver Profile` : `Registered Drivers Only`
           })]
         }), c !== `forgot` && (0, j.jsxs)(`div`, {
-          className: `grid grid-cols-2 gap-2 p-1 mb-6 rounded-xl bg-white/5 border border-white/10`,
+          className: `grid grid-cols-2 gap-2 p-1 mb-3 sm:mb-4 rounded-xl bg-white/5 border border-white/10`,
           children: [(0, j.jsx)(`button`, {
             type: `button`,
             onClick: () => {
               s(``), l(`login`);
             },
-            className: `py-2.5 rounded-lg text-xs font-bold uppercase tracking-widest transition-all ${c === `login` ? `bg-elite-red text-white shadow-md` : `text-elite-silver hover:text-white`}`,
+            className: `py-2 rounded-lg text-xs font-bold uppercase tracking-widest transition-all ${c === `login` ? `bg-elite-red text-white shadow-md` : `text-elite-silver hover:text-white`}`,
             children: `Sign In`
           }), (0, j.jsx)(`button`, {
             type: `button`,
             onClick: () => {
               s(``), l(`signup`);
             },
-            className: `py-2.5 rounded-lg text-xs font-bold uppercase tracking-widest transition-all ${c === `signup` ? `bg-elite-red text-white shadow-md` : `text-elite-silver hover:text-white`}`,
+            className: `py-2 rounded-lg text-xs font-bold uppercase tracking-widest transition-all ${c === `signup` ? `bg-elite-red text-white shadow-md` : `text-elite-silver hover:text-white`}`,
             children: `Sign Up`
           })]
         }), c === `forgot` ? (0, j.jsxs)(`form`, {
@@ -11112,7 +11479,7 @@ function kr() {
             }
             g(), t(k.trim()), l(`login`), s(``), r(u), d(``), B(``);
           },
-          className: `space-y-5`,
+          className: `space-y-4`,
           children: [o && (0, j.jsx)(`div`, {
             className: `text-elite-red text-sm text-center font-medium bg-elite-red/10 py-2 px-3 rounded-lg`,
             children: o
@@ -11133,7 +11500,7 @@ function kr() {
                 required: !0,
                 value: k,
                 onChange: e => B(e.target.value),
-                className: `w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white placeholder-white/30 focus:outline-none focus:border-elite-red transition-colors`,
+                className: `w-full bg-white/5 border border-white/10 rounded-xl py-2.5 sm:py-3 pl-12 pr-4 text-white placeholder-white/30 focus:outline-none focus:border-elite-red transition-colors`,
                 placeholder: `e.g. Alex Mercer`
               })]
             })]
@@ -11154,16 +11521,16 @@ function kr() {
                 required: !0,
                 value: u,
                 onChange: e => d(e.target.value),
-                className: `w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white placeholder-white/30 focus:outline-none focus:border-elite-red transition-colors`,
+                className: `w-full bg-white/5 border border-white/10 rounded-xl py-2.5 sm:py-3 pl-12 pr-4 text-white placeholder-white/30 focus:outline-none focus:border-elite-red transition-colors`,
                 placeholder: `Enter new 1-4 digit number`
               })]
             })]
           }), (0, j.jsx)(`button`, {
             type: `submit`,
-            className: `clip-button w-full bg-white py-4 text-sm font-bold uppercase tracking-wider text-elite-black transition-transform hover:scale-105 active:scale-95 mt-4`,
+            className: `clip-button w-full bg-white py-3.5 text-sm font-bold uppercase tracking-wider text-elite-black transition-transform hover:scale-105 active:scale-95 mt-2`,
             children: `Update Registry`
           }), (0, j.jsx)(`div`, {
-            className: `text-center mt-6`,
+            className: `text-center mt-4`,
             children: (0, j.jsx)(`button`, {
               type: `button`,
               onClick: () => {
@@ -11175,7 +11542,7 @@ function kr() {
           })]
         }) : (0, j.jsxs)(`form`, {
           onSubmit: c === `signup` ? b : h,
-          className: `space-y-5`,
+          className: `space-y-4`,
           children: [o && (0, j.jsx)(`div`, {
             className: `text-elite-red text-sm text-center font-medium bg-elite-red/10 py-2 px-3 rounded-lg`,
             children: o
@@ -11196,7 +11563,7 @@ function kr() {
                 required: !0,
                 value: e,
                 onChange: e => t(e.target.value),
-                className: `w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white placeholder-white/30 focus:outline-none focus:border-elite-red transition-colors`,
+                className: `w-full bg-white/5 border border-white/10 rounded-xl py-2.5 sm:py-3 pl-12 pr-4 text-white placeholder-white/30 focus:outline-none focus:border-elite-red transition-colors`,
                 placeholder: `e.g. Alex Mercer`
               })]
             })]
@@ -11217,7 +11584,7 @@ function kr() {
                 required: !0,
                 value: n,
                 onChange: e => r(e.target.value),
-                className: `w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-12 pr-12 text-white placeholder-white/30 focus:outline-none focus:border-elite-red transition-colors`,
+                className: `w-full bg-white/5 border border-white/10 rounded-xl py-2.5 sm:py-3 pl-12 pr-12 text-white placeholder-white/30 focus:outline-none focus:border-elite-red transition-colors`,
                 placeholder: `e.g. 7777`
               }), (0, j.jsx)(`button`, {
                 type: `button`,
@@ -11232,16 +11599,16 @@ function kr() {
             })]
           }), (0, j.jsx)(`button`, {
             type: `submit`,
-            className: `clip-button w-full bg-elite-red py-4 text-sm font-bold uppercase tracking-wider text-white transition-transform hover:scale-105 active:scale-95 mt-4`,
+            className: `clip-button w-full bg-elite-red py-3.5 text-sm font-bold uppercase tracking-wider text-white transition-transform hover:scale-105 active:scale-95 mt-2`,
             children: c === `signup` ? `Sign Up & Start` : `Ignition Start`
           }), c === `login` ? (0, j.jsxs)(`div`, {
-            className: `space-y-3 pt-2`,
+            className: `space-y-2.5 pt-1`,
             children: [(0, j.jsx)(`button`, {
               type: `button`,
               onClick: () => {
                 s(``), l(`signup`);
               },
-              className: `w-full py-3 rounded-xl border border-white/15 bg-white/5 text-xs font-bold uppercase tracking-widest text-white hover:border-elite-red hover:bg-elite-red/10 transition-colors`,
+              className: `w-full py-2.5 rounded-xl border border-white/15 bg-white/5 text-xs font-bold uppercase tracking-widest text-white hover:border-elite-red hover:bg-elite-red/10 transition-colors`,
               children: `New Driver? Sign Up`
             }), (0, j.jsx)(`div`, {
               className: `text-center`,
@@ -11255,7 +11622,7 @@ function kr() {
               })
             })]
           }) : (0, j.jsx)(`div`, {
-            className: `text-center pt-2`,
+            className: `text-center pt-1`,
             children: (0, j.jsx)(`button`, {
               type: `button`,
               onClick: () => {
@@ -11912,9 +12279,15 @@ function Rr({
         children: r ? `✓ Selected` : `+ Compare`
       }), (0, j.jsxs)(`div`, {
         className: `absolute bottom-4 left-4 right-4`,
-        children: [(0, j.jsx)(`p`, {
-          className: `text-xs sm:text-sm font-semibold uppercase tracking-wider text-elite-silver`,
-          children: e.brand
+        children: [(0, j.jsxs)(`div`, {
+          className: `flex items-center gap-2 mb-0.5`,
+          children: [(0, j.jsx)(CarBrandLogo, {
+            brand: e.brand,
+            className: `h-4 w-4 shrink-0 text-white/90`
+          }), (0, j.jsx)(`p`, {
+            className: `text-xs sm:text-sm font-semibold uppercase tracking-wider text-elite-silver`,
+            children: e.brand
+          })]
         }), (0, j.jsx)(`h3`, {
           className: `text-xl sm:text-2xl font-bold uppercase tracking-tight text-white`,
           children: e.name
@@ -12624,22 +12997,56 @@ function Yr({
   activeBrand: e,
   onBrandSelect: t
 }) {
+  let [n, r] = (0, _.useState)(null),
+    i = n || e,
+    a = [`Rolls-Royce`, `Ferrari`, `Lamborghini`, `Bentley`, `Porsche`, `Bugatti`, `Mercedes-Maybach`, `Aston Martin`, `McLaren`, `Pagani`, `BMW`];
   return (0, j.jsxs)(`section`, {
-    className: `py-10 sm:py-16 md:py-24 bg-black border-y border-white/5 relative overflow-hidden`,
+    className: `py-14 sm:py-20 md:py-28 bg-black border-y border-white/10 relative overflow-hidden`,
     children: [(0, j.jsx)(`div`, {
+      className: `absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(238,63,44,0.16)_0%,rgba(255,255,255,0.03)_36%,transparent_72%)] pointer-events-none z-0`
+    }), (0, j.jsx)(`div`, {
+      className: `absolute inset-0 flex items-center justify-center pointer-events-none z-0`,
+      children: (0, j.jsxs)(`div`, {
+        className: `relative flex items-center justify-center`,
+        children: [(0, j.jsx)(`div`, {
+          className: `absolute w-[280px] h-[280px] sm:w-[440px] sm:h-[440px] rounded-full border border-white/[0.06]`
+        }), (0, j.jsx)(`div`, {
+          className: `absolute w-[210px] h-[210px] sm:w-[330px] sm:h-[330px] rounded-full border border-elite-red/15`
+        }), i ? (0, j.jsx)(CarBrandLogo, {
+          brand: i,
+          className: `w-[220px] h-[220px] sm:w-[340px] sm:h-[340px] text-white opacity-[0.11] transition-all duration-500 scale-105`
+        }) : (0, j.jsx)(EliteCrestLogo, {
+          className: `w-[240px] h-[240px] sm:w-[360px] sm:h-[360px] text-white opacity-[0.11] transition-all duration-500`
+        })]
+      })
+    }), (0, j.jsx)(`div`, {
       className: `absolute inset-0 bg-gradient-to-r from-black via-transparent to-black z-10 pointer-events-none`
     }), (0, j.jsxs)(`div`, {
       className: `max-w-7xl mx-auto px-4 sm:px-8 relative z-20`,
-      children: [(0, j.jsx)(`h3`, {
-        className: `text-center text-xs sm:text-sm font-bold uppercase tracking-[0.18em] sm:tracking-[0.2em] text-elite-silver mb-6 sm:mb-12`,
-        children: `Curating the World's Most Prestigious Marques`
+      children: [(0, j.jsxs)(`div`, {
+        className: `flex flex-col items-center text-center mb-8 sm:mb-12`,
+        children: [(0, j.jsx)(EliteCrestLogo, {
+          className: `w-8 h-8 sm:w-10 sm:h-10 text-white/80 mb-3`
+        }), (0, j.jsx)(`h3`, {
+          className: `text-xs sm:text-sm font-bold uppercase tracking-[0.18em] sm:tracking-[0.25em] text-elite-silver`,
+          children: `Curating the World's Most Prestigious Marques`
+        })]
       }), (0, j.jsx)(`div`, {
-        className: `flex flex-wrap justify-center items-center gap-x-5 gap-y-4 sm:gap-x-12 sm:gap-y-8 md:gap-x-20`,
-        children: [`Rolls-Royce`, `Ferrari`, `Lamborghini`, `Bentley`, `Porsche`, `Bugatti`, `Mercedes-Maybach`, `Aston Martin`].map((n, r) => (0, j.jsx)(`button`, {
-          onClick: () => t(n),
-          className: `text-sm sm:text-xl md:text-2xl font-bold uppercase tracking-wider sm:tracking-widest transition-all duration-300 hover:scale-105 px-2 py-1 ${e === n ? `text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.5)]` : `text-white/40 hover:text-white`}`,
-          children: n
-        }, r))
+        className: `flex flex-wrap justify-center gap-3 sm:gap-4`,
+        children: a.map((i, a) => (0, j.jsxs)(`button`, {
+          type: `button`,
+          onClick: () => t(i),
+          onMouseEnter: () => r(i),
+          onMouseLeave: () => r(null),
+          className: `group w-[calc(50%-6px)] sm:w-[155px] md:w-[170px] flex flex-col items-center justify-center gap-2.5 px-3 py-4 rounded-2xl border backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 ${e === i ? `border-elite-red/80 bg-elite-red/15 text-white shadow-[0_0_25px_rgba(238,63,44,0.25)]` : `border-white/10 bg-white/[0.03] text-white/60 hover:text-white hover:border-white/30 hover:bg-white/[0.06]`}`,
+          children: [(0, j.jsx)(CarBrandLogo, {
+            brand: i,
+            className: `w-8 h-8 sm:w-9 sm:h-9 transition-transform duration-300 group-hover:scale-110 ${e === i ? `text-white` : `text-white/75 group-hover:text-white`}`
+          }), (0, j.jsx)(`span`, {
+            className: `text-[11px] sm:text-xs font-bold uppercase tracking-wider text-center leading-tight`,
+            children: i
+          })]
+        }, a))
       })]
     })]
   });
@@ -12838,30 +13245,8 @@ function $r() {
         className: `relative z-30 flex w-full items-center justify-between px-5 py-5 sm:px-8 sm:py-6 md:px-16 md:py-8 lg:px-24`,
         children: [(0, j.jsxs)(`div`, {
           className: `flex items-center gap-2.5 sm:gap-3`,
-          children: [(0, j.jsxs)(`svg`, {
-            width: `36`,
-            height: `36`,
-            viewBox: `0 0 36 36`,
-            fill: `none`,
-            xmlns: `http://www.w3.org/2000/svg`,
-            className: `text-white h-7 w-7 sm:h-9 sm:w-9 shrink-0`,
-            children: [(0, j.jsx)(`path`, {
-              d: `M18 2L4 10V26L18 34L32 26V10L18 2Z`,
-              stroke: `currentColor`,
-              strokeWidth: `2`,
-              strokeLinecap: `round`,
-              strokeLinejoin: `round`
-            }), (0, j.jsx)(`path`, {
-              d: `M18 8L8 14V22L18 28L28 22V14L18 8Z`,
-              stroke: `currentColor`,
-              strokeWidth: `1`,
-              fill: `none`
-            }), (0, j.jsx)(`circle`, {
-              cx: `18`,
-              cy: `18`,
-              r: `3`,
-              fill: `currentColor`
-            })]
+          children: [(0, j.jsx)(EliteCrestLogo, {
+            className: `text-white h-8 w-8 sm:h-10 sm:w-10 shrink-0 drop-shadow-[0_0_12px_rgba(238,63,44,0.35)]`
           }), (0, j.jsx)(`span`, {
             className: `text-lg sm:text-2xl font-bold tracking-[0.15em] sm:tracking-[0.2em] uppercase whitespace-nowrap`,
             children: `Elite Motors`
@@ -13123,30 +13508,8 @@ function ei() {
         })]
       }), (0, j.jsxs)(`div`, {
         className: `flex items-center gap-2 sm:gap-3 shrink-0`,
-        children: [(0, j.jsxs)(`svg`, {
-          width: `24`,
-          height: `24`,
-          viewBox: `0 0 36 36`,
-          fill: `none`,
-          xmlns: `http://www.w3.org/2000/svg`,
-          className: `text-white h-5 w-5 sm:h-6 sm:w-6`,
-          children: [(0, j.jsx)(`path`, {
-            d: `M18 2L4 10V26L18 34L32 26V10L18 2Z`,
-            stroke: `currentColor`,
-            strokeWidth: `2`,
-            strokeLinecap: `round`,
-            strokeLinejoin: `round`
-          }), (0, j.jsx)(`path`, {
-            d: `M18 8L8 14V22L18 28L28 22V14L18 8Z`,
-            stroke: `currentColor`,
-            strokeWidth: `1`,
-            fill: `none`
-          }), (0, j.jsx)(`circle`, {
-            cx: `18`,
-            cy: `18`,
-            r: `3`,
-            fill: `currentColor`
-          })]
+        children: [(0, j.jsx)(EliteCrestLogo, {
+          className: `text-white h-6 w-6 sm:h-7 sm:w-7 shrink-0`
         }), (0, j.jsx)(`span`, {
           className: `text-sm sm:text-xl font-bold tracking-[0.12em] sm:tracking-[0.2em] uppercase`,
           children: `Elite Motors`
@@ -13354,14 +13717,80 @@ function ti() {
     })]
   });
 }
+function PostLoginOverlay({
+  username: e,
+  onComplete: t
+}) {
+  let [n, r] = (0, _.useState)(!1);
+  return (0, _.useEffect)(() => {
+    let e = setTimeout(() => r(!0), 1550),
+      n = setTimeout(() => t(), 2000);
+    return () => {
+      clearTimeout(e), clearTimeout(n);
+    };
+  }, [t]), (0, j.jsxs)(`div`, {
+    className: `fixed inset-0 z-[100] bg-black flex flex-col items-center justify-center px-6 overflow-hidden transition-all duration-500 ${n ? `opacity-0 scale-105 pointer-events-none` : `opacity-100 scale-100`}`,
+    children: [(0, j.jsx)(`img`, {
+      src: Nr,
+      alt: `BMW M4 CSL Launch`,
+      className: `absolute inset-0 h-full w-full object-cover object-center transition-transform duration-[1900ms] ease-out ${n ? `scale-100 opacity-20` : `scale-110 opacity-35`}`
+    }), (0, j.jsx)(`div`, {
+      className: `absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(238,63,44,0.22)_0%,rgba(0,0,0,0.82)_65%,rgba(0,0,0,0.96)_100%)] pointer-events-none`
+    }), (0, j.jsx)(`div`, {
+      className: `absolute top-1/3 left-0 w-1/2 h-[2px] bg-gradient-to-r from-transparent via-elite-red to-transparent animate-speed-streak pointer-events-none`
+    }), (0, j.jsx)(`div`, {
+      className: `absolute bottom-1/3 left-0 w-1/3 h-[1px] bg-gradient-to-r from-transparent via-white/70 to-transparent animate-speed-streak pointer-events-none`,
+      style: {
+        animationDelay: `0.35s`
+      }
+    }), (0, j.jsxs)(`div`, {
+      className: `relative z-10 flex flex-col items-center text-center max-w-md w-full`,
+      children: [(0, j.jsxs)(`div`, {
+        className: `relative flex items-center justify-center w-28 h-28 sm:w-36 sm:h-36 mb-6`,
+        children: [(0, j.jsx)(`div`, {
+          className: `absolute inset-0 rounded-full border-2 border-dashed border-elite-red/60 animate-spin-slow`
+        }), (0, j.jsx)(`div`, {
+          className: `absolute inset-2 rounded-full border border-white/15`
+        }), (0, j.jsx)(EliteCrestLogo, {
+          className: `w-14 h-14 sm:w-16 sm:h-16 text-white drop-shadow-[0_0_24px_rgba(238,63,44,0.8)] animate-pulse`
+        })]
+      }), (0, j.jsx)(`p`, {
+        className: `text-[11px] sm:text-xs font-bold uppercase tracking-[0.35em] pl-[0.35em] text-elite-red mb-2`,
+        children: `Ignition Engaged`
+      }), (0, j.jsxs)(`h2`, {
+        className: `text-2xl sm:text-4xl font-bold uppercase tracking-[0.15em] pl-[0.15em] text-white mb-6`,
+        children: [`Welcome, `, (0, j.jsx)(`span`, {
+          className: `text-elite-red`,
+          children: e || `Driver`
+        })]
+      }), (0, j.jsx)(`div`, {
+        className: `w-full max-w-[240px] sm:max-w-[280px] h-1 bg-white/10 rounded-full overflow-hidden mb-5`,
+        children: (0, j.jsx)(`div`, {
+          className: `h-full bg-gradient-to-r from-elite-red via-red-400 to-white rounded-full animate-ignition-progress`
+        })
+      }), (0, j.jsx)(`button`, {
+        type: `button`,
+        onClick: t,
+        className: `text-[11px] uppercase tracking-[0.25em] pl-[0.25em] text-white/50 hover:text-white transition-colors`,
+        children: `Enter Showroom →`
+      })]
+    })]
+  });
+}
 var ni = ({
   children: e
 }) => {
   let {
-    isAuthenticated: t
+    isAuthenticated: t,
+    username: n,
+    justLoggedIn: r,
+    clearLoginTransition: i
   } = Zn();
-  return t ? (0, j.jsx)(j.Fragment, {
-    children: e
+  return t ? (0, j.jsxs)(j.Fragment, {
+    children: [e, r && (0, j.jsx)(PostLoginOverlay, {
+      username: n,
+      onComplete: i
+    })]
   }) : (0, j.jsx)(It, {
     to: `/login`,
     replace: !0

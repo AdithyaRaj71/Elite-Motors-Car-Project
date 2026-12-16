@@ -68,4 +68,45 @@
   .animate-road-scroll {
     animation: 1s linear infinite road-scroll;
   }
+
+  @keyframes ignition-progress {
+    0% {
+      width: 0%;
+    }
+    100% {
+      width: 100%;
+    }
+  }
+
+  .animate-ignition-progress {
+    animation: 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards ignition-progress;
+  }
+
+  @keyframes spin-slow {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .animate-spin-slow {
+    animation: 6s linear infinite spin-slow;
+  }
+
+  @keyframes speed-streak {
+    0% {
+      transform: translateX(-100%);
+      opacity: 0;
+    }
+    40% {
+      opacity: 0.7;
+    }
+    100% {
+      transform: translateX(200%);
+      opacity: 0;
+    }
+  }
+
+  .animate-speed-streak {
+    animation: 1.2s ease-out infinite speed-streak;
+  }
 }
