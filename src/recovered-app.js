@@ -1,3 +1,9 @@
+import * as THREE from 'three';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
+
 var e = Object.create,
   t = Object.defineProperty,
   n = Object.getOwnPropertyDescriptor,
@@ -11643,8 +11649,23 @@ var Ar = `/assets/revuelto-BgWKJGy2.png`,
   Nr = `/assets/bmw_m4-CcdHo_sN.png`,
   Pr = `/assets/bmw_m8-DHdI1GjH.png`,
   Fr = `/assets/porsche_gt3r-DUouhpm_.png`,
-  Ir = [Ar, jr, Mr, Nr, Pr, Fr, `/assets/ferrari-DkmUc99z.png`, `/assets/rolls-CJGjmUwv.png`],
-  N = e => Ir[e.split(``).reduce((e, t) => e + t.charCodeAt(0), 0) % Ir.length],
+  GrR = `/assets/rolls-CJGjmUwv.png`,
+  GrF = `/assets/ferrari-DkmUc99z.png`,
+  GrGh = `/assets/rolls_ghost.jpg`,
+  GrCu = `/assets/rolls_cullinan.jpg`,
+  GrPu = `/assets/ferrari_purosangue.jpg`,
+  GrF8 = `/assets/ferrari_f8.jpg`,
+  GrSvj = `/assets/lamborghini_svj.jpg`,
+  GrMi = `/assets/bugatti_mistral.jpg`,
+  GrTs = `/assets/porsche_911_turbos.jpg`,
+  GrTa = `/assets/porsche_taycan_gt.jpg`,
+  GrRs = `/assets/porsche_gt3_rs.jpg`,
+  GrCo = `/assets/bentley_continental.jpg`,
+  GrMa = `/assets/mercedes_maybach.jpg`,
+  GrDb = `/assets/aston_db12.jpg`,
+  GrVa = `/assets/aston_valkyrie.jpg`,
+  GrMc = `/assets/mclaren_750s.jpg`,
+  GrPa = `/assets/pagani_huayra.jpg`,
   Lr = [{
     id: `phantom`,
     name: `Phantom`,
@@ -11656,8 +11677,8 @@ var Ar = `/assets/revuelto-BgWKJGy2.png`,
     acceleration: `5.1s 0-60 mph`,
     description: `The ultimate expression of luxury and unparalleled comfort.`,
     ownershipPrestige: `Owning a Phantom is a testament to extraordinary achievement, offering a bespoke sanctuary of peace and unparalleled presence on the road.`,
-    image: N(`1631536640828-5e4c63261623`),
-    gallery: [N(`1631536640828-5e4c63261623`), N(`1605559424843-9e4c228bf1c2`)],
+    image: GrR,
+    gallery: [GrR],
     maintenanceCost: `$2,500 - $5,000 / year`,
     serviceExperience: `White-glove concierge service with complimentary flatbed transport.`,
     dna: {
@@ -11682,8 +11703,8 @@ var Ar = `/assets/revuelto-BgWKJGy2.png`,
     acceleration: `4.7s 0-60 mph`,
     description: `Post-opulent design meets pure, unadulterated luxury in the dynamic Ghost.`,
     ownershipPrestige: `The Ghost strips away the unnecessary to reveal pure luxury, offering a more engaging drive without sacrificing the legendary magic carpet ride.`,
-    image: N(`1605559424843-9e4c228bf1c2`),
-    gallery: [N(`1605559424843-9e4c228bf1c2`), N(`1631536640828-5e4c63261623`)],
+    image: GrGh,
+    gallery: [GrGh],
     maintenanceCost: `$2,500 - $5,000 / year`,
     serviceExperience: `White-glove concierge service with complimentary flatbed transport.`,
     dna: {
@@ -11708,8 +11729,8 @@ var Ar = `/assets/revuelto-BgWKJGy2.png`,
     acceleration: `2.5s 0-60 mph`,
     description: `A revolutionary plug-in hybrid supercar pushing the boundaries of performance.`,
     ownershipPrestige: `The SF90 Stradale represents the pinnacle of Ferrari engineering, offering exclusive access to hypercar-level performance and Formula 1 derived technology.`,
-    image: N(`1592198084033-aade902d1aae`),
-    gallery: [N(`1592198084033-aade902d1aae`), N(`1583121274602-3e2820c69888`)],
+    image: GrF,
+    gallery: [GrF],
     model3dUrl: `https://threejs.org/examples/webgl_materials_car.html`,
     maintenanceCost: `$2,500 - $5,000 / year`,
     serviceExperience: `White-glove concierge service with complimentary flatbed transport.`,
@@ -11735,8 +11756,8 @@ var Ar = `/assets/revuelto-BgWKJGy2.png`,
     acceleration: `3.3s 0-60 mph`,
     description: `Ferraris first-ever four-door, four-seater redefining the luxury performance segment.`,
     ownershipPrestige: `The Purosangue offers an unprecedented blend of Ferrari DNA with unmatched versatility, presenting a new paradigm for exclusive automotive touring.`,
-    image: N(`1583121274602-3e2820c69888`),
-    gallery: [N(`1583121274602-3e2820c69888`), N(`1592198084033-aade902d1aae`)],
+    image: GrPu,
+    gallery: [GrPu],
     maintenanceCost: `$2,500 - $5,000 / year`,
     serviceExperience: `White-glove concierge service with complimentary flatbed transport.`,
     dna: {
@@ -11762,7 +11783,7 @@ var Ar = `/assets/revuelto-BgWKJGy2.png`,
     description: `The first V12 hybrid plug-in HPEV, defining a new paradigm in performance.`,
     ownershipPrestige: `Command attention and dominate the streets with Lamborghinis most powerful flagship, a bold statement of uncompromising design and hybrid V12 supremacy.`,
     image: Ar,
-    gallery: [Ar, N(`1614162692292-7ac56d7f7f1e`)],
+    gallery: [Ar],
     maintenanceCost: `$2,500 - $5,000 / year`,
     serviceExperience: `White-glove concierge service with complimentary flatbed transport.`,
     dna: {
@@ -11788,7 +11809,7 @@ var Ar = `/assets/revuelto-BgWKJGy2.png`,
     description: `A street-legal supercar directly inspired by the racing heritage of Lamborghini Squadra Corse.`,
     ownershipPrestige: `The STO provides an unfiltered, visceral track experience for the road, demanding absolute attention and delivering unparalleled driving purity.`,
     image: jr,
-    gallery: [jr, Ar],
+    gallery: [jr],
     maintenanceCost: `$2,500 - $5,000 / year`,
     serviceExperience: `White-glove concierge service with complimentary flatbed transport.`,
     dna: {
@@ -11814,7 +11835,7 @@ var Ar = `/assets/revuelto-BgWKJGy2.png`,
     description: `A masterpiece of art, form, and technique pushing hypercar limits.`,
     ownershipPrestige: `To own a Chiron is to own a piece of automotive history, a rare and exquisite machine that reigns supreme in power, speed, and absolute exclusivity.`,
     image: Mr,
-    gallery: [Mr, N(`1544829099-b9a0c07fad1a`)],
+    gallery: [Mr],
     maintenanceCost: `$2,500 - $5,000 / year`,
     serviceExperience: `White-glove concierge service with complimentary flatbed transport.`,
     dna: {
@@ -11839,8 +11860,8 @@ var Ar = `/assets/revuelto-BgWKJGy2.png`,
     acceleration: `2.4s 0-60 mph`,
     description: `The ultimate roadster and the glorious swansong of the legendary W16 engine.`,
     ownershipPrestige: `Extremely limited and highly sought after, the Mistral is the ultimate open-top hypercar experience and a monumental collector’s masterpiece.`,
-    image: N(`1544829099-b9a0c07fad1a`),
-    gallery: [N(`1544829099-b9a0c07fad1a`), N(`1608693895995-75e11fdbcc9d`)],
+    image: GrMi,
+    gallery: [GrMi],
     maintenanceCost: `$2,500 - $5,000 / year`,
     serviceExperience: `White-glove concierge service with complimentary flatbed transport.`,
     dna: {
@@ -11865,8 +11886,8 @@ var Ar = `/assets/revuelto-BgWKJGy2.png`,
     acceleration: `2.6s 0-60 mph`,
     description: `The benchmark of everyday supercars, offering relentless performance and iconic design.`,
     ownershipPrestige: `The 911 Turbo S represents the ultimate daily-drivable supercar, combining understated elegance with physics-defying acceleration and flawless engineering.`,
-    image: N(`1503376780353-7e6692767b70`),
-    gallery: [N(`1503376780353-7e6692767b70`), N(`1553440569-bea64740e5ec`)],
+    image: GrTs,
+    gallery: [GrTs],
     maintenanceCost: `$2,500 - $5,000 / year`,
     serviceExperience: `White-glove concierge service with complimentary flatbed transport.`,
     dna: {
@@ -11891,8 +11912,8 @@ var Ar = `/assets/revuelto-BgWKJGy2.png`,
     acceleration: `2.1s 0-60 mph`,
     description: `The most powerful series-production Porsche ever built, fully electric.`,
     ownershipPrestige: `Experience the future of track-ready electric performance, combining Porsche heritage with mind-bending acceleration and everyday drivability.`,
-    image: N(`1553440569-bea64740e5ec`),
-    gallery: [N(`1553440569-bea64740e5ec`), N(`1503376780353-7e6692767b70`)],
+    image: GrTa,
+    gallery: [GrTa],
     maintenanceCost: `$2,500 - $5,000 / year`,
     serviceExperience: `White-glove concierge service with complimentary flatbed transport.`,
     dna: {
@@ -11917,8 +11938,8 @@ var Ar = `/assets/revuelto-BgWKJGy2.png`,
     acceleration: `3.5s 0-60 mph`,
     description: `The quintessential grand tourer, blending breathtaking power with hand-crafted luxury.`,
     ownershipPrestige: `The Continental GT is the ultimate statement of sophisticated travel, delivering effortless transcontinental performance in an environment of exquisite refinement.`,
-    image: N(`1600706432502-77a0e2e32729`),
-    gallery: [N(`1600706432502-77a0e2e32729`), N(`1600706432502-77a0e2e32729`)],
+    image: GrCo,
+    gallery: [GrCo],
     maintenanceCost: `$2,500 - $5,000 / year`,
     serviceExperience: `White-glove concierge service with complimentary flatbed transport.`,
     dna: {
@@ -11943,8 +11964,8 @@ var Ar = `/assets/revuelto-BgWKJGy2.png`,
     acceleration: `4.5s 0-60 mph`,
     description: `The absolute pinnacle of Mercedes-Benz luxury and executive transport.`,
     ownershipPrestige: `An enclave of first-class comfort, the Maybach S-Class is designed for those who prefer to be driven in absolute silence, luxury, and supreme status.`,
-    image: N(`1568605117-0c7eb16a2b8e`),
-    gallery: [N(`1568605117-0c7eb16a2b8e`), N(`1568605117-0c7eb16a2b8e`)],
+    image: GrMa,
+    gallery: [GrMa],
     maintenanceCost: `$2,500 - $5,000 / year`,
     serviceExperience: `White-glove concierge service with complimentary flatbed transport.`,
     dna: {
@@ -11969,8 +11990,8 @@ var Ar = `/assets/revuelto-BgWKJGy2.png`,
     acceleration: `3.5s 0-60 mph`,
     description: `The world’s first Super Tourer, elevating the grand touring experience.`,
     ownershipPrestige: `The DB12 combines ferocious performance with unparalleled elegance, offering a classically British driving experience steeped in cinematic legacy.`,
-    image: N(`1542362567-b07e54358753`),
-    gallery: [N(`1542362567-b07e54358753`), N(`1542362567-b07e54358753`)],
+    image: GrDb,
+    gallery: [GrDb],
     maintenanceCost: `$2,500 - $5,000 / year`,
     serviceExperience: `White-glove concierge service with complimentary flatbed transport.`,
     dna: {
@@ -11995,8 +12016,8 @@ var Ar = `/assets/revuelto-BgWKJGy2.png`,
     acceleration: `2.5s 0-60 mph`,
     description: `An F1 car for the road, born from a collaboration with Red Bull Racing.`,
     ownershipPrestige: `Owning a Valkyrie is owning the most extreme expression of aerodynamics and performance ever to wear a license plate.`,
-    image: N(`1542362567-b07e54358753`),
-    gallery: [N(`1542362567-b07e54358753`), N(`1542362567-b07e54358753`)],
+    image: GrVa,
+    gallery: [GrVa],
     maintenanceCost: `$2,500 - $5,000 / year`,
     serviceExperience: `White-glove concierge service with complimentary flatbed transport.`,
     dna: {
@@ -12021,8 +12042,8 @@ var Ar = `/assets/revuelto-BgWKJGy2.png`,
     acceleration: `2.7s 0-60 mph`,
     description: `The lightest and most powerful series-production McLaren, refining the art of the supercar.`,
     ownershipPrestige: `The 750S delivers a surgical, telepathic connection between driver and machine, offering an unparalleled driving experience for true purists.`,
-    image: N(`1563720223-e90f22f7b491`),
-    gallery: [N(`1563720223-e90f22f7b491`), N(`1563720223-e90f22f7b491`)],
+    image: GrMc,
+    gallery: [GrMc],
     maintenanceCost: `$2,500 - $5,000 / year`,
     serviceExperience: `White-glove concierge service with complimentary flatbed transport.`,
     dna: {
@@ -12047,8 +12068,8 @@ var Ar = `/assets/revuelto-BgWKJGy2.png`,
     acceleration: `2.8s 0-60 mph`,
     description: `A bespoke hypercar marrying high Renaissance art with cutting-edge aerospace engineering.`,
     ownershipPrestige: `A Pagani is a kinetic sculpture. Owning one places you in an ultra-exclusive echelon of connoisseurs who value handcrafted perfection above all else.`,
-    image: N(`1611859328053-3cbc9e7d9b73`),
-    gallery: [N(`1611859328053-3cbc9e7d9b73`), N(`1611859328053-3cbc9e7d9b73`)],
+    image: GrPa,
+    gallery: [GrPa],
     maintenanceCost: `$2,500 - $5,000 / year`,
     serviceExperience: `White-glove concierge service with complimentary flatbed transport.`,
     dna: {
@@ -12073,8 +12094,8 @@ var Ar = `/assets/revuelto-BgWKJGy2.png`,
     acceleration: `2.9s 0-60 mph`,
     description: `A celebration of excellence and a tribute to the most powerful V8 in Ferrari history.`,
     ownershipPrestige: `The F8 Tributo represents the pinnacle of classic mid-engine Ferrari design, offering blistering performance with timeless styling.`,
-    image: N(`1592198084033-aade902d1aae`),
-    gallery: [N(`1592198084033-aade902d1aae`)],
+    image: GrF8,
+    gallery: [GrF8],
     maintenanceCost: `$2,500 - $5,000 / year`,
     serviceExperience: `White-glove concierge service with complimentary flatbed transport.`,
     dna: {
@@ -12099,8 +12120,8 @@ var Ar = `/assets/revuelto-BgWKJGy2.png`,
     acceleration: `5.0s 0-60 mph`,
     description: `The pinnacle of luxury SUVs, designed to conquer every terrain in supreme comfort.`,
     ownershipPrestige: `The Cullinan makes luxury off-road travel a reality, offering unmatched comfort and status anywhere in the world.`,
-    image: N(`1631536640828-5e4c63261623`),
-    gallery: [N(`1631536640828-5e4c63261623`)],
+    image: GrCu,
+    gallery: [GrCu],
     maintenanceCost: `$2,500 - $5,000 / year`,
     serviceExperience: `White-glove concierge service with complimentary flatbed transport.`,
     dna: {
@@ -12125,8 +12146,8 @@ var Ar = `/assets/revuelto-BgWKJGy2.png`,
     acceleration: `3.0s 0-60 mph`,
     description: `A pure track weapon that just happens to be street legal, offering uncompromising aerodynamic performance.`,
     ownershipPrestige: `Owning a GT3 RS means having the ultimate expression of Porsche motorsport engineering at your fingertips.`,
-    image: N(`1503376780353-7e6692767b70`),
-    gallery: [N(`1503376780353-7e6692767b70`)],
+    image: GrRs,
+    gallery: [GrRs],
     maintenanceCost: `$2,500 - $5,000 / year`,
     serviceExperience: `White-glove concierge service with complimentary flatbed transport.`,
     dna: {
@@ -12151,8 +12172,8 @@ var Ar = `/assets/revuelto-BgWKJGy2.png`,
     acceleration: `2.8s 0-60 mph`,
     description: `The fastest, most aerodynamically advanced Aventador ever created.`,
     ownershipPrestige: `The SVJ is a rare collector item that demands respect with its aggressive styling and naturally aspirated V12 symphony.`,
-    image: N(`1614162692292-7ac56d7f7f1e`),
-    gallery: [N(`1614162692292-7ac56d7f7f1e`)],
+    image: GrSvj,
+    gallery: [GrSvj],
     maintenanceCost: `$2,500 - $5,000 / year`,
     serviceExperience: `White-glove concierge service with complimentary flatbed transport.`,
     dna: {
@@ -12382,13 +12403,348 @@ function zr(e, t = 2e3, n = !0) {
     return i(0), a = requestAnimationFrame(o), () => cancelAnimationFrame(a);
   }, [e, t, n]), r;
 }
+var CAR_STUDIO_CONFIG = {
+  phantom: {
+    model: `/models/ferrari.glb`,
+    paint: `#181a1f`,
+    caliper: `#d4d4d8`
+  },
+  ghost: {
+    model: `/models/ferrari.glb`,
+    paint: `#4a3b42`,
+    caliper: `#e2e8f0`
+  },
+  sf90: {
+    model: `/models/ferrari.glb`,
+    paint: `#cc0000`,
+    caliper: `#facc15`
+  },
+  purosangue: {
+    model: `/models/ferrari.glb`,
+    paint: `#8f96a3`,
+    caliper: `#ee3f2c`
+  },
+  revuelto: {
+    model: `/models/aventador.glb`,
+    paint: `#15803d`,
+    caliper: `#ee3f2c`
+  },
+  "huracan-sto": {
+    model: `/models/aventador.glb`,
+    paint: `#0284c7`,
+    caliper: `#f97316`
+  },
+  chiron: {
+    model: `/models/ferrari.glb`,
+    paint: `#1d4ed8`,
+    caliper: `#e2e8f0`
+  },
+  mistral: {
+    model: `/models/ferrari.glb`,
+    paint: `#6ee7b7`,
+    caliper: `#18181b`
+  },
+  "911-turbo-s": {
+    model: `/models/ferrari.glb`,
+    paint: `#cbd5e1`,
+    caliper: `#dc2626`
+  },
+  "taycan-gt": {
+    model: `/models/ferrari.glb`,
+    paint: `#06b6d4`,
+    caliper: `#facc15`
+  },
+  continental: {
+    model: `/models/ferrari.glb`,
+    paint: `#1e40af`,
+    caliper: `#d4d4d8`
+  },
+  maybach: {
+    model: `/models/ferrari.glb`,
+    paint: `#1e293b`,
+    caliper: `#e2e8f0`
+  },
+  db12: {
+    model: `/models/ferrari.glb`,
+    paint: `#64748b`,
+    caliper: `#ee3f2c`
+  },
+  valkyrie: {
+    model: `/models/aventador.glb`,
+    paint: `#9f1239`,
+    caliper: `#e2e8f0`
+  },
+  "750s": {
+    model: `/models/ferrari.glb`,
+    paint: `#f97316`,
+    caliper: `#18181b`
+  },
+  huayra: {
+    model: `/models/aventador.glb`,
+    paint: `#94a3b8`,
+    caliper: `#ef4444`
+  },
+  "f8-tributo": {
+    model: `/models/ferrari.glb`,
+    paint: `#52525b`,
+    caliper: `#facc15`
+  },
+  cullinan: {
+    model: `/models/ferrari.glb`,
+    paint: `#e2e8f0`,
+    caliper: `#18181b`
+  },
+  "gt3-rs": {
+    model: `/models/ferrari.glb`,
+    paint: `#eab308`,
+    caliper: `#dc2626`
+  },
+  "aventador-svj": {
+    model: `/models/aventador.glb`,
+    paint: `#6b4c57`,
+    caliper: `#ee3f2c`
+  },
+  "bmw-m4-csl": {
+    model: `/models/ferrari.glb`,
+    paint: `#71717a`,
+    caliper: `#ef4444`
+  },
+  "bmw-m8-comp": {
+    model: `/models/ferrari.glb`,
+    paint: `#0f172a`,
+    caliper: `#3b82f6`
+  },
+  "porsche-gt3r": {
+    model: `/models/ferrari.glb`,
+    paint: `#dc2626`,
+    caliper: `#f8fafc`
+  }
+};
+function Car3DViewer({
+  car: e
+}) {
+  let t = (0, _.useRef)(null),
+    n = CAR_STUDIO_CONFIG[e.id] || {
+      model: `/models/ferrari.glb`,
+      paint: `#cc0000`,
+      caliper: `#facc15`
+    },
+    [r, i] = (0, _.useState)(n.paint),
+    [a, o] = (0, _.useState)(!0),
+    [s, c] = (0, _.useState)(0),
+    [l, u] = (0, _.useState)(!0),
+    [d, f] = (0, _.useState)(!1),
+    p = (0, _.useRef)(null),
+    m = (0, _.useRef)(null),
+    h = (0, _.useRef)(null),
+    g = [n.paint, `#cc0000`, `#181a1f`, `#1d4ed8`, `#cbd5e1`, `#eab308`].filter((e, t, n) => n.indexOf(e) === t).slice(0, 5);
+  return (0, _.useEffect)(() => {
+    i(n.paint), o(!0), c(0), f(!1);
+  }, [e.id, n.paint]), (0, _.useEffect)(() => {
+    p.current && p.current.color.set(r);
+  }, [r]), (0, _.useEffect)(() => {
+    m.current && (m.current.autoRotate = l);
+  }, [l]), (0, _.useEffect)(() => {
+    let e = t.current;
+    if (!e) return;
+    let r = !1,
+      a,
+      s,
+      d,
+      g,
+      v = [];
+    try {
+      let t = e.clientWidth || 800,
+        l = e.clientHeight || 450;
+      a = new THREE.WebGLRenderer({
+        antialias: !0,
+        powerPreference: `high-performance`
+      }), a.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)), a.setSize(t, l), a.toneMapping = THREE.ACESFilmicToneMapping, a.toneMappingExposure = .92, e.innerHTML = ``, e.appendChild(a.domElement);
+      let y = new THREE.PMREMGenerator(a),
+        b = new THREE.Scene();
+      b.background = new THREE.Color(0x09090c), b.environment = y.fromScene(new RoomEnvironment(), .04).texture, b.fog = new THREE.Fog(0x09090c, 8, 22);
+      s = new THREE.PerspectiveCamera(40, t / l, .1, 100), s.position.set(4.1, 1.35, -4.3);
+      d = new OrbitControls(s, a.domElement), d.enableDamping = !0, d.dampingFactor = .06, d.autoRotate = !0, d.autoRotateSpeed = 1.15, d.minDistance = 2.9, d.maxDistance = 8.2, d.maxPolarAngle = Math.PI / 2 - .04, d.target.set(0, .55, 0), d.update(), m.current = d, h.current = s;
+      // Studio floor & subtle turntable ring
+      let x = new THREE.GridHelper(24, 48, 0x3f3f46, 0x18181b);
+      x.material.opacity = .3, x.material.transparent = !0, b.add(x);
+      let S = new THREE.Mesh(new THREE.RingGeometry(2.38, 2.41, 96), new THREE.MeshBasicMaterial({
+        color: 0xee3f2c,
+        side: THREE.DoubleSide,
+        transparent: !0,
+        opacity: .45
+      }));
+      S.rotation.x = -Math.PI / 2, S.position.y = .003, b.add(S);
+      let C = new THREE.DirectionalLight(0xffffff, 1.4);
+      C.position.set(5, 8, 5), b.add(C);
+      let w = new THREE.DirectionalLight(0xee3f2c, .45);
+      w.position.set(-6, 3, -4), b.add(w);
+      let T = new THREE.MeshPhysicalMaterial({
+          color: new THREE.Color(n.paint),
+          metalness: .9,
+          roughness: .32,
+          clearcoat: 1,
+          clearcoatRoughness: .05
+        }),
+        E = new THREE.MeshStandardMaterial({
+          color: 0xe2e8f0,
+          metalness: 1,
+          roughness: .35
+        }),
+        D = new THREE.MeshPhysicalMaterial({
+          color: 0xdbeafe,
+          metalness: .15,
+          roughness: 0,
+          transmission: .92,
+          transparent: !0,
+          opacity: .85
+        }),
+        O = new THREE.MeshStandardMaterial({
+          color: new THREE.Color(n.caliper),
+          metalness: .6,
+          roughness: .35
+        });
+      p.current = T;
+      let k = new DRACOLoader();
+      k.setDecoderPath(`/draco/`);
+      let B = new GLTFLoader();
+      B.setDRACOLoader(k), B.load(n.model, e => {
+        if (r) return;
+        let t = e.scene;
+        if (n.model.includes(`ferrari.glb`)) {
+          let e = t.getObjectByName(`body`);
+          e && (e.material = T);
+          for (let e of [`rim_fl`, `rim_fr`, `rim_rr`, `rim_rl`, `trim`]) {
+            let n = t.getObjectByName(e);
+            n && (n.material = E);
+          }
+          let r = t.getObjectByName(`glass`);
+          r && (r.material = D);
+          t.traverse(e => {
+            if (e.isMesh && e.name.includes(`brake`)) e.material = O;
+          });
+          for (let e of [`wheel_fl`, `wheel_fr`, `wheel_rl`, `wheel_rr`]) {
+            let n = t.getObjectByName(e);
+            n && v.push(n);
+          }
+          let i = new THREE.TextureLoader().load(`/models/ferrari_ao.png`),
+            a = new THREE.Mesh(new THREE.PlaneGeometry(2.65, 5.2), new THREE.MeshBasicMaterial({
+              map: i,
+              color: 0xffffff,
+              blending: THREE.MultiplyBlending,
+              transparent: !0,
+              premultipliedAlpha: !0
+            }));
+          a.rotation.x = -Math.PI / 2, a.position.y = .002, t.add(a);
+        } else {
+          let e = new THREE.Box3().setFromObject(t),
+            n = e.getSize(new THREE.Vector3()),
+            r = 4.65 / Math.max(n.x, n.z, .01);
+          t.scale.setScalar(r);
+          let i = new THREE.Box3().setFromObject(t),
+            a = i.getCenter(new THREE.Vector3());
+          t.position.x -= a.x, t.position.z -= a.z, t.position.y -= i.min.y, t.traverse(e => {
+            if (!e.isMesh || !e.material) return;
+            let t = Array.isArray(e.material) ? e.material : [e.material];
+            for (let n = 0; n < t.length; n++) {
+              let r = t[n].name || ``;
+              r === `Mt_Body` || r === `Mt_MirrorCover` ? t[n] = T : r === `Mt_BrakeCaliper` ? t[n] = O : r === `Mt_Shadow_Plane` && (e.visible = !1);
+            }
+          });
+        }
+        b.add(t), c(100), o(!1), k.dispose();
+      }, e => {
+        if (!r && e.total) {
+          c(Math.min(99, Math.round(e.loaded / e.total * 100)));
+        }
+      }, () => {
+        r || (f(!0), o(!1));
+      });
+      let R = new ResizeObserver(() => {
+        if (!e || !a || !s) return;
+        let t = e.clientWidth,
+          n = e.clientHeight;
+        t > 0 && n > 0 && (s.aspect = t / n, s.updateProjectionMatrix(), a.setSize(t, n));
+      });
+      R.observe(e);
+      let I = () => {
+        if (r) return;
+        g = requestAnimationFrame(I);
+        let e = -performance.now() / 1e3;
+        for (let t of v) t.rotation.x = e * .6;
+        d.update(), a.render(b, s);
+      };
+      return g = requestAnimationFrame(I), () => {
+        r = !0, cancelAnimationFrame(g), R.disconnect(), d.dispose(), y.dispose(), a.dispose(), a.domElement.parentNode === e && e.removeChild(a.domElement);
+      };
+    } catch {
+      f(!0), o(!1);
+    }
+  }, [e.id, n.model, n.paint, n.caliper]), (0, j.jsxs)(`div`, {
+    className: `relative h-full w-full overflow-hidden bg-black`,
+    children: [(0, j.jsx)(`div`, {
+      ref: t,
+      style: {
+        touchAction: `none`
+      },
+      className: `h-full w-full cursor-grab active:cursor-grabbing`
+    }), a && !d && (0, j.jsxs)(`div`, {
+      className: `absolute inset-0 flex flex-col items-center justify-center gap-3 z-10 bg-black/90 pointer-events-none`,
+      children: [(0, j.jsx)(`div`, {
+        className: `w-9 h-9 border-4 border-elite-red border-t-transparent rounded-full animate-spin`
+      }), (0, j.jsxs)(`span`, {
+        className: `text-[11px] uppercase tracking-[0.2em] text-elite-silver font-bold`,
+        children: [`Loading 3D `, e.name, s > 0 ? ` (${s}%)` : `...`]
+      })]
+    }), d && (0, j.jsx)(`img`, {
+      src: e.image,
+      alt: e.name,
+      className: `absolute inset-0 h-full w-full object-cover`
+    }), !a && !d && (0, j.jsxs)(j.Fragment, {
+      children: [(0, j.jsxs)(`div`, {
+        className: `hidden sm:flex absolute top-6 left-1/2 -translate-x-1/2 items-center gap-2 pointer-events-none opacity-75 z-10 whitespace-nowrap`,
+        children: [(0, j.jsx)(Sr, {
+          className: `w-4 h-4 text-elite-red`
+        }), (0, j.jsx)(`span`, {
+          className: `text-xs uppercase tracking-[0.2em] font-bold text-white/80 drop-shadow-lg`,
+          children: `Drag to Orbit 360° • Scroll to Zoom`
+        })]
+      }), (0, j.jsxs)(`div`, {
+        className: `absolute top-14 left-3 sm:top-auto sm:left-auto sm:bottom-6 sm:right-6 z-20 flex flex-wrap items-center gap-1.5 sm:gap-2 bg-black/65 backdrop-blur-md p-1.5 sm:p-2 rounded-xl border border-white/10`,
+        children: [(0, j.jsx)(`div`, {
+          className: `flex items-center gap-1.5 px-1 border-r border-white/15 mr-0.5`,
+          children: g.map(e => (0, j.jsx)(`button`, {
+            type: `button`,
+            onClick: () => i(e),
+            "aria-label": `Paint ${e}`,
+            className: `w-4 h-4 sm:w-5 sm:h-5 rounded-full border transition-transform hover:scale-110 ${r === e ? `border-white scale-110 ring-2 ring-elite-red/70` : `border-white/30`}`,
+            style: {
+              backgroundColor: e
+            }
+          }, e))
+        }), (0, j.jsx)(`button`, {
+          type: `button`,
+          onClick: () => u(e => !e),
+          className: `px-2.5 py-1 rounded-lg text-[10px] sm:text-xs font-bold uppercase tracking-wider transition-colors ${l ? `bg-elite-red text-white` : `text-white/70 hover:text-white`}`,
+          children: l ? `Spin: On` : `Spin: Off`
+        }), (0, j.jsx)(`button`, {
+          type: `button`,
+          onClick: () => {
+            h.current && m.current && (h.current.position.set(4.1, 1.35, -4.3), m.current.target.set(0, .55, 0), m.current.update());
+          },
+          className: `px-2.5 py-1 rounded-lg text-[10px] sm:text-xs font-bold uppercase tracking-wider bg-white/10 text-white/80 hover:bg-white/20 transition-colors`,
+          children: `Reset`
+        })]
+      })]
+    })]
+  });
+}
 function Br({
   car: e,
   onClose: t,
   showToast: n
 }) {
   let [r, i] = (0, _.useState)(`image`),
-    [a, o] = (0, _.useState)(!0),
     [s, c] = (0, _.useState)(!1),
     [l, u] = (0, _.useState)(0);
   return (0, j.jsxs)(`div`, {
@@ -12407,54 +12763,9 @@ function Br({
       }), (0, j.jsxs)(`div`, {
         className: `flex-1 overflow-y-auto overflow-x-hidden`,
         children: [(0, j.jsxs)(`div`, {
-          className: `relative h-[38vh] min-h-[240px] sm:h-[50vh] w-full shrink-0 md:h-[60vh] bg-black`,
-          children: [r === `3d` ? (0, j.jsx)(`div`, {
-            className: `relative h-full w-full flex items-center justify-center overflow-hidden`,
-            children: e.model3dUrl ? (0, j.jsxs)(j.Fragment, {
-              children: [a && (0, j.jsx)(`div`, {
-                className: `absolute inset-0 flex items-center justify-center z-10 bg-black`,
-                children: (0, j.jsx)(`div`, {
-                  className: `w-8 h-8 border-4 border-elite-red border-t-transparent rounded-full animate-spin`
-                })
-              }), (0, j.jsx)(`div`, {
-                className: `w-[120%] h-[120%] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transition-opacity duration-1000 ${a ? `opacity-0` : `opacity-100`}`,
-                children: (0, j.jsx)(`iframe`, {
-                  src: e.model3dUrl,
-                  frameBorder: `0`,
-                  width: `100%`,
-                  height: `100%`,
-                  className: `pointer-events-auto cursor-grab active:cursor-grabbing scale-110`,
-                  onLoad: () => o(!1),
-                  title: `Interactive 3D Model - ${e.name}`
-                })
-              }), (0, j.jsxs)(`div`, {
-                className: `absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none opacity-70 animate-pulse z-10`,
-                children: [(0, j.jsx)(Sr, {
-                  className: `w-8 h-8 text-white drop-shadow-lg`
-                }), (0, j.jsx)(`span`, {
-                  className: `text-xs uppercase tracking-[0.2em] font-bold text-white drop-shadow-lg`,
-                  children: `Drag to Rotate`
-                })]
-              })]
-            }) : (0, j.jsxs)(`div`, {
-              className: `flex flex-col items-center justify-center text-center p-8 bg-black/60 w-full h-full`,
-              children: [(0, j.jsx)(Sr, {
-                className: `w-16 h-16 text-elite-silver/40 mb-4`
-              }), (0, j.jsx)(`h3`, {
-                className: `text-2xl font-bold uppercase text-white mb-2`,
-                children: `3D Model Unavailable`
-              }), (0, j.jsxs)(`p`, {
-                className: `text-elite-silver text-sm max-w-md`,
-                children: [`The interactive 3D asset for the `, (0, j.jsxs)(`span`, {
-                  className: `text-elite-red font-bold`,
-                  children: [e.brand, ` `, e.name]
-                }), ` is currently being rendered by our studio. Please check back later or view the high-resolution photos.`]
-              }), (0, j.jsx)(`button`, {
-                onClick: () => i(`image`),
-                className: `mt-6 border border-elite-red/50 text-white px-6 py-2 uppercase text-xs tracking-widest font-bold hover:bg-elite-red transition-colors`,
-                children: `View Photos Instead`
-              })]
-            })
+          className: `relative h-[42vh] min-h-[260px] sm:h-[52vh] w-full shrink-0 md:h-[60vh] bg-black`,
+          children: [r === `3d` ? (0, j.jsx)(Car3DViewer, {
+            car: e
           }) : (0, j.jsx)(`img`, {
             src: e.gallery[0] || e.image,
             alt: e.name,
@@ -12480,7 +12791,7 @@ function Br({
               }), ` Photos`]
             })]
           }), (0, j.jsxs)(`div`, {
-            className: `absolute bottom-0 left-0 p-5 sm:p-8 md:p-12 pointer-events-none w-full`,
+            className: `absolute bottom-0 left-0 p-5 sm:p-8 md:p-12 pointer-events-none w-full ${r === `3d` ? `pb-10 sm:pb-12` : ``}`,
             children: [(0, j.jsx)(`span`, {
               className: `text-sm sm:text-lg font-bold tracking-widest text-elite-red uppercase drop-shadow-md`,
               children: e.brand
